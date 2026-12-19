@@ -62,7 +62,7 @@ def css() -> str:
     return ("<style>:root{" + block("light") + "}@media(prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){" + block("dark") + "}}"
             ":root[data-theme=\"dark\"]{" + block("dark") + "}" + rules
             + ".pf .q0{fill:none;stroke:var(--line2)}.pf text{font-size:11px;fill:var(--fg)}.pf .pfa{fill:var(--fg2)}.pf .faint{opacity:.3}.pf .in{fill:var(--card);font-size:10px}"
-            ".pf-ctl{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}.pf-ctl select{font:inherit;font-size:.9rem;padding:.2rem .4rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;max-width:100%}"
+            ".pf-ctl{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.5rem 0}.pf-ctl label{display:flex;gap:.4rem;align-items:center;min-width:0;max-width:100%}.pf-ctl select{min-width:0;flex:0 1 auto}.pf-ctl select{font:inherit;font-size:.9rem;padding:.2rem .4rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;max-width:100%}"
             ".pf-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}"
             "#pf-one{max-width:640px}#pf-ssm{width:100%;image-rendering:pixelated;image-rendering:crisp-edges;border:1px solid var(--line);display:block}"
             "#pf-keys{display:block;width:100%;height:14px;margin-bottom:2px}#pf-lines{display:block;width:100%}"
