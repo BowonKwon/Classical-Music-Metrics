@@ -26,8 +26,8 @@ from registry import LAYERS, METRICS, SOURCES
 
 ROOT = Path(__file__).resolve().parent.parent  # repository root; default paths do not depend on the working directory
 
-VERSION = "1.22.3"
-BUILD_DATE = "2026-11-25"
+VERSION = "1.23"
+BUILD_DATE = "2026-12-19"
 REPO = "https://github.com/BowonKwon/Classical-Music-Metrics"
 CHANGELOG = [
     ("1.0", "2026-10-31", "바흐·베토벤 악보 14지표, 연주 6지표, 뉴욕 필 레퍼토리 4지표.", "Bach and Beethoven: 14 score metrics, 6 performance metrics, 4 NY Phil repertoire metrics."),
@@ -99,8 +99,10 @@ CHANGELOG = [
      "Display only. At widths where the header does not stay on screen (below 1,400px in Korean, 1,900px in English) a language switch now floats at the bottom right, so the language can be changed further down the page. In the interval table of 'Before you start' the just-ratio column moves next to the interval name, and both stay at the left when the table is scrolled sideways. No values changed."),
     ("1.22.2", "2026-11-19", "화면만 고쳤다. 「먼저 읽기」 음정 표의 높이를 화면의 80%로 묶고 열 이름 줄을 위에 붙였다. 가로 스크롤 막대가 늘 화면 안에 있어 위쪽 줄에서도 표를 옆으로 밀 수 있다. 값은 바뀌지 않았다.",
      "Display only. The interval table of 'Before you start' is held to 80% of the screen height with its header row fixed at the top, so the horizontal scrollbar is always on screen and the upper rows can be scrolled sideways too. No values changed."),
-    ("1.22.3", BUILD_DATE, "그래프 설명을 풀어 썼다. 그래프마다 위에 무엇을 그린 그림인지 한 줄을 두고, 아래에 「한눈에」 「그림 보는 법」 「숫자 하나 읽어 보기」 「잘못 읽기 쉬운 것」 「낱말 풀이」를 필요한 만큼 나누어 적었다. 문장 속 수는 그림과 같은 자료에서 계산해 넣었다. 같은 틀로 그리는 그림(지표 면, 작곡가 면, 음계 띠 등)은 틀마다 같은 설명에 그 그림의 값을 끼웠다. 이름만 있던 축 몇 곳(bpm, ×, 코사인, 상위 10명의 몫)에 무엇을 재는지와 어느 쪽이 큰지를 적었다. 그림 앞 단락이나 캡션은 「그림 보는 법」으로 옮겼는데, 대부분 글자 그대로이고 몇 곳은 줄이거나 한 문장을 더했다. 설명 문장은 별도 AI 모델이 자료와 대조했고, 그 지적으로 여러 곳을 바로잡았다 — 공동 1위·꼴찌를 적고(다섯까지는 모두, 여섯 이상이면 이름 셋과 전체 수), 베토벤 템포 차는 악장 끝(코다)에서 잰 값이라고 밝히고, 소프트 페달의 95% 구간(윌슨 구간)과 악단 비교의 재표집 범위를 구별하고, 실측 띠의 표준편차 막대를 초록이라고 바로 적었다. 베토벤 실연 시간 그림의 막대 이름은 「♩=」 대신 「MM=」으로 적는다(표기 숫자가 어느 음표의 박인지는 악장마다 다르고 자료에는 숫자만 있다). A음 그림의 굵은 선은 점이 5개 미만인 구간에서 끊었다. 두 번째 대조의 지적으로 실연 시간 그림의 이론 시간 계산(구간마다 첫째 괄호 마디를 빼고 더한다), 페달 비율의 분모(파일마다 잰 뒤 더한다), 여성 작곡가 점유율 가운데 값의 분모, 실측 띠 본문의 막대 색(초록), 점 그림의 겹침 설명, Ellis 표 II 에 관한 서술을 고쳤다. 세 번째 대조의 지적으로 ASAP 자료의 출처를 MAESTRO 와 이어진 파일(e-콩쿠르 녹음)과 출처를 따로 확인하지 않은 파일로 나눠 적고, 페달 지표가 쓰는 파일 범위(정렬과 상관없이 456파일·359녹음)를 출처 단락에 바로 적고, 여성 작곡가 점유율의 세 값을 각각의 식으로 적었다. 네 번째 대조의 지적으로 출처 단락 첫 문장을 456파일 전체의 소개로 하고 박 단위 지표가 쓰는 444파일을 따로 적었으며, 359녹음을 세는 방법(같은 MAESTRO 경로는 합치고 경로가 없는 파일은 하나를 한 건으로)과 MAESTRO 의 출처(Hawthorne 외 2019)를 적고, 읽기용 판의 템포 산포 문장을 변동계수의 가운데 값으로 바꿨다. 실연 시간 그림은 막대 이름이 길어져 0 축과 막대 폭이 조금 옮겨졌고(값은 그대로), 접은 풀이의 제목에 쓰는 스타일을 더했다. 데이터 값과 판정 규칙은 바뀌지 않았다.",
+    ("1.22.3", "2026-11-25", "그래프 설명을 풀어 썼다. 그래프마다 위에 무엇을 그린 그림인지 한 줄을 두고, 아래에 「한눈에」 「그림 보는 법」 「숫자 하나 읽어 보기」 「잘못 읽기 쉬운 것」 「낱말 풀이」를 필요한 만큼 나누어 적었다. 문장 속 수는 그림과 같은 자료에서 계산해 넣었다. 같은 틀로 그리는 그림(지표 면, 작곡가 면, 음계 띠 등)은 틀마다 같은 설명에 그 그림의 값을 끼웠다. 이름만 있던 축 몇 곳(bpm, ×, 코사인, 상위 10명의 몫)에 무엇을 재는지와 어느 쪽이 큰지를 적었다. 그림 앞 단락이나 캡션은 「그림 보는 법」으로 옮겼는데, 대부분 글자 그대로이고 몇 곳은 줄이거나 한 문장을 더했다. 설명 문장은 별도 AI 모델이 자료와 대조했고, 그 지적으로 여러 곳을 바로잡았다 — 공동 1위·꼴찌를 적고(다섯까지는 모두, 여섯 이상이면 이름 셋과 전체 수), 베토벤 템포 차는 악장 끝(코다)에서 잰 값이라고 밝히고, 소프트 페달의 95% 구간(윌슨 구간)과 악단 비교의 재표집 범위를 구별하고, 실측 띠의 표준편차 막대를 초록이라고 바로 적었다. 베토벤 실연 시간 그림의 막대 이름은 「♩=」 대신 「MM=」으로 적는다(표기 숫자가 어느 음표의 박인지는 악장마다 다르고 자료에는 숫자만 있다). A음 그림의 굵은 선은 점이 5개 미만인 구간에서 끊었다. 두 번째 대조의 지적으로 실연 시간 그림의 이론 시간 계산(구간마다 첫째 괄호 마디를 빼고 더한다), 페달 비율의 분모(파일마다 잰 뒤 더한다), 여성 작곡가 점유율 가운데 값의 분모, 실측 띠 본문의 막대 색(초록), 점 그림의 겹침 설명, Ellis 표 II 에 관한 서술을 고쳤다. 세 번째 대조의 지적으로 ASAP 자료의 출처를 MAESTRO 와 이어진 파일(e-콩쿠르 녹음)과 출처를 따로 확인하지 않은 파일로 나눠 적고, 페달 지표가 쓰는 파일 범위(정렬과 상관없이 456파일·359녹음)를 출처 단락에 바로 적고, 여성 작곡가 점유율의 세 값을 각각의 식으로 적었다. 네 번째 대조의 지적으로 출처 단락 첫 문장을 456파일 전체의 소개로 하고 박 단위 지표가 쓰는 444파일을 따로 적었으며, 359녹음을 세는 방법(같은 MAESTRO 경로는 합치고 경로가 없는 파일은 하나를 한 건으로)과 MAESTRO 의 출처(Hawthorne 외 2019)를 적고, 읽기용 판의 템포 산포 문장을 변동계수의 가운데 값으로 바꿨다. 실연 시간 그림은 막대 이름이 길어져 0 축과 막대 폭이 조금 옮겨졌고(값은 그대로), 접은 풀이의 제목에 쓰는 스타일을 더했다. 데이터 값과 판정 규칙은 바뀌지 않았다.",
      "Chart notes written out. Every chart has a line above saying what it draws, and below it, as needed, In short, How the chart works, Reading one value, Easy to misread and Terms. The numbers in these sentences are computed from the same data as the chart. Charts drawn from one template (metric pages, composer pages, scale rulers and others) share one set of notes with that chart's values filled in. A few axes that carried only a symbol (bpm, ×, cosine, top-ten share) now say what they measure and which way is more. Paragraphs and captions that stood before a chart moved into How the chart works, mostly word for word, a few shortened or given one more sentence. The notes were checked against the data by a separate AI model, and several were corrected on its findings: tied highs and lows are named (all of them up to five; with six or more, three names and the number of the rest), the Beethoven tempo difference is said to be measured at the end of the movement (the coda), the 95% interval of the soft pedal (a Wilson interval) is told apart from the resampling range on the orchestra page, and the standard-deviation bars of the measured rulers are called green, as drawn. The bar labels of the Beethoven duration chart read 'MM=' instead of '♩=' (which note value the number counts differs by movement, and the data hold the number only). The thick line of the a′ chart now breaks at bins with fewer than five dots. On a second check, the notes were corrected for the theoretical time of the duration chart (section by section, first-ending bars left out), the denominator of the pedal share (measured per file, then added up), the denominator of the middle value of the women composers' share, the color of the bars in the text of the measured rulers (green), the description of overlap in dot charts, and what is said of Ellis's Table II. After the third check, the ASAP source is described as files linked to MAESTRO (e-Competition recordings) and files whose source was not checked, the source paragraph states the files the pedal metrics use (all 456 files, 359 recordings, aligned or not), and the three values of the women composers' share each have their own formula. After the fourth check the source paragraph opens with all 456 files and states the 444 used by beat-level metrics separately, says how the 359 recordings are counted (files sharing a MAESTRO path are joined, each file without one is one recording) and cites MAESTRO (Hawthorne et al. 2019), and the reading edition states the tempo spread as the middle coefficient of variation. In the duration chart the longer bar labels move the zero axis and the bar widths slightly (values unchanged), and a style for the headings of folded notes was added. No data value or rule changed."),
+    ("1.23", BUILD_DATE, "「카네기홀」 면을 신설했다. 뉴욕 카네기홀이 공개한 공연 기록(CC0, 1891~2026년, 공연 64,855건)으로 한 공연장에서 무엇이 공연되었는지를 10년 단위로 센다: 공연의 종류, 작곡가 쏠림(곡 수를 맞춘 상위 열 명의 몫), 공연 당시 살아 있던 작곡가의 몫, 연주된 곡의 나이, 그리고 뉴욕 필 공연 기록과의 비교(표). 기록 번호로 미루어 보면 옛 공연이 목록에 나중에 보태져, 연대별 공연 수의 변화는 무대의 변화로 읽지 않는다. 집계 표 25개와 받은 원자료 파일 83개의 SHA-256 해시 목록을 데이터 면에 실었고, 원 기록은 다시 싣지 않는다. 메뉴 항목이 하나 늘어 머리글이 화면에 남는 폭을 다시 쟀다(한국어 1,460px 이상, 영어 1,980px 이상). 다른 면의 값과 글은 바뀌지 않았다.",
+     "New page: Carnegie Hall. The hall's public performance records (CC0, 1891-2026, 64,855 events) are used to count, decade by decade, what was put on at one concert hall: the kinds of event, concentration on a few composers (the top-ten share at equal numbers of works), the share of composers alive at the time, the age of the works, and a comparison with the New York Philharmonic performance history (a table). Judging by record numbers, old events were added to the record later, so changes in the number of events per decade are not read as changes on the stage. The 25 aggregate tables and a list of SHA-256 hashes of the 83 downloaded files are on the data page; the raw records are not republished. With one more menu entry, the width from which the header stays on screen was measured again (1,460px in Korean, 1,980px in English). No value or text on any other page changed."),
 ]
 
 # categorical palette (validated reference palette, slots 1-3), light/dark
@@ -150,7 +152,7 @@ def slug(name: str) -> str:
 T = {
     "ko": dict(
         site="서양 고전 음악 메트릭스", tagline="악보와 연주를 숫자로 읽는다 — 바흐·베토벤·모차르트와 뉴욕 필 180년",
-        nav_home="홈", nav_metrics="지표", nav_composers="작곡가", nav_history="작품·역사", nav_orch="악단 비교", nav_harmony="화성의 역사", nav_scales="음계와 조율", nav_sonatas="건반 소나타", nav_romantic="낭만기 소품", nav_map="곡 지도", nav_genres="작곡가와 장르", nav_profiles="음 분포·화음 진행", nav_reading="읽기용 판", nav_data="데이터", nav_method="방법·출처", lang_other="English",
+        nav_home="홈", nav_metrics="지표", nav_composers="작곡가", nav_history="작품·역사", nav_orch="악단 비교", nav_carnegie="카네기홀", nav_harmony="화성의 역사", nav_scales="음계와 조율", nav_sonatas="건반 소나타", nav_romantic="낭만기 소품", nav_map="곡 지도", nav_genres="작곡가와 장르", nav_profiles="음 분포·화음 진행", nav_reading="읽기용 판", nav_data="데이터", nav_method="방법·출처", lang_other="English",
         season="시즌", all_concerts="전체", subscription="정기공연만", v10="1.0 단위", coverage="생몰년 확인", lower="하한", upper="상한",
         perf_u1="작품 연주", perf_u2="전곡 연주", excerpt="발췌 비율", first="첫 시즌", last="마지막 시즌", n_seasons="연주된 시즌 수", born="출생", died="사망",
         rank="순위", category="구분", peak="최고 점유 시즌", top_works="많이 연주된 작품", decade_rank="10년 단위 순위", programs="프로그램",
@@ -166,7 +168,7 @@ T = {
     ),
     "en": dict(
         site="Classical Music Metrics", tagline="Reading scores and performances as numbers — Bach, Beethoven, Mozart and 180 years of the New York Philharmonic",
-        nav_home="Home", nav_metrics="Metrics", nav_composers="Composers", nav_history="Works & history", nav_orch="Orchestras", nav_harmony="Harmony", nav_scales="Scales", nav_sonatas="Keyboard sonatas", nav_romantic="Romantic pieces", nav_map="Piece map", nav_genres="Composers & genres", nav_profiles="Pitch classes & progressions", nav_reading="Reading edition", nav_data="Data", nav_method="Method & sources", lang_other="한국어",
+        nav_home="Home", nav_metrics="Metrics", nav_composers="Composers", nav_history="Works & history", nav_orch="Orchestras", nav_carnegie="Carnegie Hall", nav_harmony="Harmony", nav_scales="Scales", nav_sonatas="Keyboard sonatas", nav_romantic="Romantic pieces", nav_map="Piece map", nav_genres="Composers & genres", nav_profiles="Pitch classes & progressions", nav_reading="Reading edition", nav_data="Data", nav_method="Method & sources", lang_other="한국어",
         season="Season", all_concerts="all", subscription="subscription only", v10="1.0 unit", coverage="dated", lower="lower", upper="upper",
         perf_u1="work perf.", perf_u2="complete perf.", excerpt="excerpt share", first="first season", last="last season", n_seasons="seasons played", born="born", died="died",
         rank="rank", category="type", peak="peak season", top_works="Most performed works", decade_rank="Rank by decade", programs="programs",
@@ -432,9 +434,9 @@ def wrap_wide_svgs(body: str) -> str:
 
 
 # 1.19: from which width the header stays on screen. The rule is the narrowest width at which the header is two lines
-# or fewer. With fifteen menu entries that is about 1,380px in Korean (site_nav.STICKY_FROM = 1400) and about 1,880px
-# in English, whose entries are longer. Measure again when the menu changes.
-NAV_FROM_EN = 1900
+# or fewer. With sixteen menu entries that is 1,436px in Korean (site_nav.STICKY_FROM = 1460) and 1,955px in English,
+# whose entries are longer (with fifteen entries: about 1,380px and 1,880px). Measure again when the menu changes.
+NAV_FROM_EN = 1980
 
 
 def nav_assets(lang: str) -> tuple[str, str]:
@@ -471,6 +473,7 @@ def page(lang: str, title: str, body: str, depth: int = 1, desc: str = "", activ
            ("history", f"{root}{lang}/history.html", t["nav_history"]),
            ("genres", f"{root}{lang}/genres.html", t["nav_genres"]),
            ("orchestras", f"{root}{lang}/orchestras.html", t["nav_orch"]),
+           ("carnegie", f"{root}{lang}/carnegie.html", t["nav_carnegie"]),
            ("scales", f"{root}{lang}/scales.html", t["nav_scales"]),
            ("harmony", f"{root}{lang}/harmony.html", t["nav_harmony"]),
            ("sonatas", f"{root}{lang}/sonatas.html", t["nav_sonatas"]),
@@ -909,6 +912,11 @@ def main():
         DATA_FILES[f"orch/{f}"] = (ORCH_SRC[f], "E")
     for f in orchestra_pages.ORCH_ALIAS_FILES:
         DATA_FILES[f"aliases/{f}"] = (ORCH_SRC[f], "E")
+    import carnegie_venue_pages   # the Carnegie Hall page: tables under data/derived/carnegie/
+    for f in carnegie_venue_pages.FILES:
+        DATA_FILES[f"carnegie/{f}"] = (carnegie_venue_pages.SRC[f], "F")
+    for f in carnegie_venue_pages.ALIAS_FILES:
+        DATA_FILES[f"aliases/{f}"] = (carnegie_venue_pages.SRC[f], "F")
     import harmony_pages
     for f in harmony_pages.HARMONY_FILES:
         DATA_FILES[f"dlc/{f}"] = ("dcml", "A")
@@ -936,7 +944,7 @@ def main():
         DATA_FILES[f"profiles/{f}"] = ("dcml", "A")
     for r in pd.read_csv(D / "ssm_112_index.csv").itertuples():  # one file per sample movement, read by the page on demand
         DATA_FILES[f"profiles/ssm_112/{r.corpus}__{r.piece_id}.json"] = ("dcml", "A")
-    for sub in ("aliases", "imslp", "ellis", "orch", "dlc", "scales", "sonatas", "romantic", "map", "genres", "profiles", "profiles/ssm_112"):
+    for sub in ("aliases", "imslp", "ellis", "orch", "carnegie", "dlc", "scales", "sonatas", "romantic", "map", "genres", "profiles", "profiles/ssm_112"):
         (OUT / "data" / sub).mkdir(exist_ok=True)
     for f in DATA_FILES:
         sub, _, nm = f.partition("/")
@@ -1338,6 +1346,9 @@ def main():
         body.append("<p>" + ("orch/ 의 표와 aliases/ 의 악단 대조표(1.5)는 뉴욕 필·카네기홀(CC0), 게반트하우스 자료(Hartmann-Enke, CC BY 4.0), 서울시향 공연 정보(공공누리 제1유형)에서 엮은이가 계산하거나 대조한 것으로 CC BY 4.0 이다. 서울시향에서 온 표(seoulphil_works.csv 등)를 쓸 때는 「출처: 서울특별시(서울 열린데이터광장)」를, 게반트하우스에서 온 표를 쓸 때는 원저자를 함께 밝혀 주기 바란다."
                              if lang == "ko" else
                              "Tables under orch/ and the orchestra matching tables under aliases/ (1.5) are the editor's computations and matches from the NY Phil and Carnegie Hall data (CC0), the Gewandhaus data (Hartmann-Enke, CC BY 4.0) and the Seoul Philharmonic data (KOGL Type 1), CC BY 4.0. When using tables derived from the Seoul data (seoulphil_works.csv and others), please credit \"Source: Seoul Metropolitan Government (Seoul Open Data Plaza)\"; for tables from the Gewandhaus data, please credit its author.") + "</p>")
+        body.append("<p>" + ("carnegie/ 의 표와 aliases/carnegie_venue_manual.csv(1.23)는 「카네기홀」 면의 값이다. 카네기홀 공연 기록(CC0)과 뉴욕 필 공연 기록 · Wikidata(CC0)에서 엮은이가 집계하거나 대조한 것으로 CC BY 4.0 이다. 카네기홀의 원 기록은 다시 싣지 않고, 받은 파일의 이름과 SHA-256 해시를 carnegie/raw_files.csv 에 둔다."
+                             if lang == "ko" else
+                             "Tables under carnegie/ and aliases/carnegie_venue_manual.csv (1.23) hold the values of the Carnegie Hall page. They are the editor's counts and matches from the Carnegie Hall performance records (CC0), the NY Phil performance history and Wikidata (CC0), CC BY 4.0. The hall's raw records are not republished; the names and SHA-256 hashes of the downloaded files are in carnegie/raw_files.csv.") + "</p>")
         body.append("<p>" + ("scales/ 의 표(1.6·1.7)는 엮은이가 원 문헌에서 옮기거나 정의에서 계산한 값으로 CC BY 4.0 이다. 다만 1932 카이로 회의 녹음 자료 ORD-CC32(CC BY-NC 4.0)에서 계산한 scales_cairo1932.csv 와 scales.csv 의 두 행(rast_cairo·bayati_cairo)은 원자료 조건을 따라 CC BY-NC 4.0 이다. 석사학위논문 두 편(이용 조건 CC BY-NC-ND·CC BY-NC-SA 2.0 대한민국)에서 수치를 옮긴 가야금 8행(gy_*·sj_*)도 비영리 조건을 따라 CC BY-NC 4.0 으로 둔다. scales.csv 는 이 행들 때문에 파일 단위로 CC BY-NC 4.0 으로 표시하며, 행마다 license 열이 있다."
                              if lang == "ko" else
                              "Tables under scales/ (1.6, 1.7) are values the editor transcribed from the original publications or computed from definitions, CC BY 4.0. The exceptions are scales_cairo1932.csv and two rows of scales.csv (rast_cairo, bayati_cairo), computed from ORD-CC32, the 1932 Cairo Congress recording data (CC BY-NC 4.0), which carry that license; so do the eight gayageum rows (gy_*, sj_*), whose numbers are transcribed from two master's theses licensed CC BY-NC-ND and CC BY-NC-SA 2.0 Korea. Because of those rows scales.csv is marked CC BY-NC 4.0 as a file; each row has a license column.") + "</p>")
@@ -1511,6 +1522,7 @@ def main():
         # ---------------- works & history (1.2)
         history_pages.build(lang, base / "history.html", page)
         orchestra_pages.build(lang, base / "orchestras.html", page)
+        carnegie_venue_pages.build(lang, base / "carnegie.html", page)
         harmony_pages.build(lang, base / "harmony.html", page)
         scales_pages.build(lang, base / "scales.html", page)
         sonata_pages.build(lang, base / "sonatas.html", page, svg_strip, legend, table_html, takeaways.stat_spec)

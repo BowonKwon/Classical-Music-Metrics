@@ -1,0 +1,10 @@
+creator,name,action,canonical,reason
+names/20440,Carly Simon,none,,birth 1945 vs canon Simon Carlos 1986 (given-name prefix rule)
+names/1011277,François Schubert,none,,birth 1808 vs canon Schubert Franz 1797 (given-name prefix rule)
+names/56624,Ernestina Lecuona,none,,canon Lecuona Ernesto is a different person (given-name prefix rule)
+names/1001645,Josef Bayer,none,,birth 1852 vs canon Bayer Joseph 1806 (given-name prefix rule)
+names/68806,John Williams,none,,birth 1941 vs canon Williams John 1932 (homonym exact match)
+names/1018503,John Powell,none,,birth 1963 vs canon Powell John 1882 (homonym exact match)
+names/1015510,George M. Chadwick,none,,1868-1940; the hall's records list George Whitefield Chadwick (1854-1931) separately
+names/1005270,William Byrd,match,"Byrd, William",birth year 1540 vs 1543 by source; death year 1623 in both
+names/1006773,Giovanni Gabrieli,match,"Gabrieli, Giovanni",birth year 1554 vs 1557 by source; death year 1612 in both

@@ -17,6 +17,7 @@ LAYERS = {
     "D": {"ko": "레퍼토리 지표", "en": "Repertoire metrics"},
     "B": {"ko": "작품 활동·역사", "en": "Works & history"},
     "E": {"ko": "악단 비교", "en": "Orchestra comparison"},
+    "F": {"ko": "공연장", "en": "Concert hall"},
 }
 
 SOURCES = {

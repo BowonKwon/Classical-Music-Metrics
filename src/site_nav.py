@@ -24,7 +24,7 @@ MIN_SECTIONS = 3  # a page gets a section list when it has at least this many se
 # STICKY_GAP:  room above a section heading under the stuck header when no script runs — the tallest header from
 #              STICKY_FROM up, plus 12px. The script measures the header and fits it.
 # CSS_ALIAS:   custom properties for a site whose stylesheet names its colours differently (empty where they match).
-STICKY_FROM = 1400
+STICKY_FROM = 1460
 STICKY_GAP = "7.4rem"
 CSS_ALIAS = ''
 ID_LINE = re.compile(r"^(##)[ \t]+(.+?)[ \t]*\{#([a-z][a-z0-9-]*)\}[ \t]*$", re.M)
