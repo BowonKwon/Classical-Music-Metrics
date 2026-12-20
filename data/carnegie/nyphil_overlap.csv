@@ -1,2 +1,3 @@
-route1_label,route2_organizer,carnegie_events,carnegie_dates,nyphil_concerts,nyphil_dates,both_dates,share_of_nyphil_dates,share_of_carnegie_dates,dates_equal_counts,dates_1to1,pairable_strict,pairable_loose
-4993,4984,5028,4938,5098,5019,4918,0.9798764694162184,0.995949777237748,4898,4824,4972,4992
+routes,route1_label,route2_organizer,route3_role,route3_only,carnegie_events,carnegie_dates,nyphil_concerts,nyphil_dates,both_dates,share_of_nyphil_dates,share_of_carnegie_dates,dates_equal_counts,dates_1to1,pairable_strict,pairable_loose
+1+2+3,4993,4984,5056,55,5083,4992,5098,5019,4958,0.9878461844989042,0.9931891025641025,4938,4863,5013,5033
+1+2,4993,4984,5056,55,5028,4938,5098,5019,4918,0.9798764694162184,0.995949777237748,4898,4824,4972,4992

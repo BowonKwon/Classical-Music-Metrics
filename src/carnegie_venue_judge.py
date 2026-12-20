@@ -68,7 +68,7 @@ ivh = lambda a, b: "down" if b["HHI_hi"] < a["HHI_lo"] else "up" if b["HHI_lo"] 
 pr("## HHI trends")
 for g, d in i2.groupby("group"):
     record("hhi", g, chains([(r.decade, r._asdict()) for r in d.itertuples()], ivh))
-org = pd.read_csv(PV / "top10_share_by_organizer.csv").dropna(subset=["top10_med"])
+org = pd.read_csv(V / "top10_share_by_organizer.csv").dropna(subset=["top10_med"])
 for dec, d in org.groupby("decade"):
     x = d.set_index("group")
     if {"ORG271", "OTHER"} <= set(x.index):
@@ -122,5 +122,5 @@ pr("## work age cells under 60% dated:", [(int(r.decade), r.group, round(r.cover
 pd.DataFrame(trends).to_csv(V / "trends.csv", index=False, encoding="utf-8", lineterminator="\n")
 pd.DataFrame(triples).to_csv(V / "trend_triples.csv", index=False, encoding="utf-8", lineterminator="\n")
 pd.DataFrame(within).to_csv(V / "within_decade.csv", index=False, encoding="utf-8", lineterminator="\n")
-pd.DataFrame(within_aux).to_csv(PV / "within_decade_by_organizer.csv", index=False, encoding="utf-8", lineterminator="\n")
+pd.DataFrame(within_aux).to_csv(V / "within_decade_by_organizer.csv", index=False, encoding="utf-8", lineterminator="\n")
 (PV / "judgments.txt").write_text("\n".join(log), encoding="utf-8")

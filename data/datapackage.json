@@ -2,7 +2,7 @@
  "profile": "data-package",
  "name": "classical-music-metrics",
  "title": "Classical Music Metrics — derived data",
- "version": "1.23",
+ "version": "1.24",
  "created": "2026-12-19",
  "homepage": "https://bowonkwon.github.io/Classical-Music-Metrics/",
  "contributors": [
@@ -2402,7 +2402,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "layer": "Concert hall",
-   "rows": 1,
+   "rows": 2,
    "licenses": [
     {
      "name": "CC-BY-4.0",
@@ -2505,7 +2505,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "layer": "Concert hall",
-   "rows": 31,
+   "rows": 49,
    "licenses": [
     {
      "name": "CC-BY-4.0",
@@ -2527,7 +2527,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "layer": "Concert hall",
-   "rows": 83,
+   "rows": 89,
    "licenses": [
     {
      "name": "CC-BY-4.0",
@@ -2538,6 +2538,209 @@
     {
      "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
      "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    }
+   ]
+  },
+  {
+   "name": "carnegie-halls",
+   "path": "carnegie/halls.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "layer": "Concert hall",
+   "rows": 43,
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
+     "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    }
+   ]
+  },
+  {
+   "name": "carnegie-events_by_hall",
+   "path": "carnegie/events_by_hall.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "layer": "Concert hall",
+   "rows": 40,
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
+     "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    }
+   ]
+  },
+  {
+   "name": "carnegie-kind_shares_by_hall",
+   "path": "carnegie/kind_shares_by_hall.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "layer": "Concert hall",
+   "rows": 26,
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
+     "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    }
+   ]
+  },
+  {
+   "name": "carnegie-top10_share_by_hall",
+   "path": "carnegie/top10_share_by_hall.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "layer": "Concert hall",
+   "rows": 26,
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
+     "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    }
+   ]
+  },
+  {
+   "name": "carnegie-work_age_by_hall",
+   "path": "carnegie/work_age_by_hall.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "layer": "Concert hall",
+   "rows": 26,
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
+     "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    }
+   ]
+  },
+  {
+   "name": "carnegie-top10_share_by_organizer",
+   "path": "carnegie/top10_share_by_organizer.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "layer": "Concert hall",
+   "rows": 14,
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
+     "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    }
+   ]
+  },
+  {
+   "name": "carnegie-within_decade_by_organizer",
+   "path": "carnegie/within_decade_by_organizer.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "layer": "Concert hall",
+   "rows": 7,
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
+     "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    }
+   ]
+  },
+  {
+   "name": "carnegie-genres_in_five_kinds",
+   "path": "carnegie/genres_in_five_kinds.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "layer": "Concert hall",
+   "rows": 29,
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
+     "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    }
+   ]
+  },
+  {
+   "name": "carnegie-nyphil_comparison_routes12",
+   "path": "carnegie/nyphil_comparison_routes12.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "layer": "Concert hall",
+   "rows": 14,
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Carnegie Hall performance history (Carnegie Hall Data Lab, SPARQL): performing ensembles and works for Carnegie Hall concerts since 1891",
+     "path": "https://data.carnegiehall.org/",
+     "license": "CC0 1.0"
+    },
+    {
+     "title": "New York Philharmonic Performance History: works, composers and conductors on more than 15,000 programs from the first concert in December 1842 to the current s",
+     "path": "https://github.com/nyphilarchive/PerformanceHistory",
      "license": "CC0 1.0"
     }
    ]

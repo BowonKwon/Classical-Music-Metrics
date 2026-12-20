@@ -1,0 +1,44 @@
+location,label,group,events,first_day,last_day
+venues/5,Main Hall,MAIN,27491,1891-05-05,1997-01-25
+venues/1,Weill Recital Hall,RECITAL_HALL,11252,1987-01-05,2026-11-17
+venues/94042,Carnegie Recital Hall,RECITAL_HALL,10571,1947-09-07,2026-05-07
+venues/94684,Isaac Stern Auditorium / Ronald O. Perelman Stage,MAIN,7123,1997-01-29,2026-11-17
+venues/65521,Zankel Hall,ZANKEL,2547,2003-09-12,2026-11-17
+venues/3,Chapter Hall,OTHER,2338,1896-02-06,1970-05-16
+venues/9,Carnegie Lyceum,OTHER,1379,1895-12-07,1948-05-02
+venues/2,Chamber Music Hall,OTHER,931,1891-10-31,1959-10-31
+venues/110490,Carnegie Rose Room,OTHER,325,1953-10-09,1962-06-30
+venues/124538,Carnegie Hall Studio 90,OTHER,271,1940-07-11,1960-05-08
+venues/98573,Weill Music Room,OTHER,159,2014-09-20,2026-10-31
+venues/94041,Carnegie Hall Playhouse,OTHER,114,1956-10-16,1960-04-30
+venues/124010,Carnegie Hall Studio 601,OTHER,79,1930-04-06,1956-04-28
+venues/6,Kaplan Space,OTHER,75,1993-03-11,2008-10-26
+venues/103090,Carnegie Hall Cinema,OTHER,71,1961-05-28,1974-03-07
+venues/94043,Recital Hall,OTHER,48,1891-03-12,1895-11-20
+venues/135550,Carnegie Hall Studio 605,OTHER,13,1966-10-04,1967-03-21
+venues/125649,Carnegie Hall Studio 856,OTHER,8,1957-12-08,1964-10-25
+venues/8,92nd Street Y,OTHER,7,2000-03-28,2001-03-14
+venues/122697,Carnegie Hall Studio 61_,OTHER,6,1934-04-24,1963-05-19
+venues/107352,Carnegie Hall Gallery Bar,OTHER,5,1954-03-25,1960-04-04
+venues/124190,Carnegie Hall Studio 819,OTHER,5,1956-03-11,1956-03-30
+venues/107090,Carnegie Hall Art Gallery,OTHER,4,1944-07-26,1973-01-20
+venues/101458,Knockdown Center,OTHER,3,2016-03-04,2016-03-06
+venues/79286,Cathedral of St. John the Divine,OTHER,3,1996-05-02,2009-03-07
+venues/79302,United Palace Theater,OTHER,3,2007-11-17,2008-10-25
+venues/100468,Church of St. Ignatius Loyola,OTHER,2,2015-04-17,2017-02-08
+venues/110495,Carnegie Hall Dining Room,OTHER,2,1899-12-09,1903-02-14
+venues/84085,"Main Stage, Apollo Theater",OTHER,2,2009-03-21,2009-03-22
+venues/96621,Rohatyn Room,OTHER,2,2004-09-18,2004-09-18
+venues/98571,Medium Ensemble Room 10-A,OTHER,2,2014-09-20,2014-09-21
+venues/98577,Medium Ensemble Room 11M-A,OTHER,2,2014-09-20,2014-09-21
+venues/98753,Café Carnegie,OTHER,2,1983-11-03,1984-05-05
+venues/105422,Carnegie Hall Studio 855,OTHER,1,1939-06-13,1939-06-13
+venues/111089,Carnegie Hall Studio 133,OTHER,1,1929-07-31,1929-07-31
+venues/123970,Carnegie Hall Studio 843,OTHER,1,1955-10-15,1955-10-15
+venues/127471,Carnegie Hall Studio 708,OTHER,1,1960-01-10,1960-01-10
+venues/128750,Carnegie Hall Studio 915,OTHER,1,1898-02-22,1898-02-22
+venues/93657,Avery Fisher Hall,OTHER,1,2012-11-04,2012-11-04
+venues/96620,St. Paul's Chapel,OTHER,1,2004-05-10,2004-05-10
+venues/96623,Carnegie Hall Sidewalk,OTHER,1,2007-06-21,2007-06-21
+venues/98568,Weill Terrace,OTHER,1,2019-01-22,2019-01-22
+venues/98578,Piano Studio 11M-B,OTHER,1,2014-09-20,2014-09-20

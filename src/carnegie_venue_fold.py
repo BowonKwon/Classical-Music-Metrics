@@ -2,11 +2,13 @@
 
 Input: the CSV files saved from the Carnegie Hall Data Lab SPARQL endpoint (CC0), one set for events
 (q1-events-*.csv: one row per event and per value of a multi-valued field) and one for work performances
-(q2c-works-*.csv: one row per work performance). The raw files are not republished; their names and
-SHA-256 hashes are written to raw_files.csv so that a later download can be compared.
+(q2c-works-*.csv: one row per work performance), and the later lookups (q3-*.csv: the names of the rooms, genres
+and presenters, and the orchestra role of each event). The raw files are not republished; their names and SHA-256
+hashes are written to raw_files.csv so that a later download can be compared.
 
 Output: events.csv (one row per event; multi-valued fields joined with '|'), work_performances.csv,
-composers.csv, wp_composer_class.csv and raw_files.csv.
+composers.csv, wp_composer_class.csv, raw_files.csv, and from the lookups venues.csv, genres.csv, organizers.csv
+(number and name only; the event counts of the lookups are not used) and orchestra_roles.csv (event, orchestra).
 
 Run: python -I carnegie_venue_fold.py {folder with the query results} {output folder}
 """
@@ -49,7 +51,8 @@ def y4(s):
 
 f1, q1 = rd("q1-events-*.csv")
 f2, q2 = rd("q2c-works-*.csv")
-raw = pd.DataFrame([{"file": Path(f).name, "bytes": Path(f).stat().st_size, "sha256": hashlib.sha256(Path(f).read_bytes()).hexdigest()} for f in f1 + f2])
+f3 = sorted(glob.glob(str(R / "q3-*.csv")))
+raw = pd.DataFrame([{"file": Path(f).name, "bytes": Path(f).stat().st_size, "sha256": hashlib.sha256(Path(f).read_bytes()).hexdigest()} for f in f1 + f2 + f3])
 
 # events: one row each
 q1["event"] = tail(q1.event)
@@ -101,4 +104,14 @@ wp.drop(columns="ccls").to_csv(O / "work_performances.csv", **kw)
 wp[["wp", "ccls"]].to_csv(O / "wp_composer_class.csv", **kw)
 comp.to_csv(O / "composers.csv", **kw)
 raw.to_csv(O / "raw_files.csv", **kw)
+
+# lookups received later (2026-12-19): names only, and the orchestra role of each event
+for stem, key, out in [("q3-venues.csv", "v", "venues.csv"), ("q3-genres.csv", "g", "genres.csv"), ("q3-organizers.csv", "o", "organizers.csv")]:
+    t = pd.read_csv(R / stem, dtype=str, keep_default_na=False)
+    t = pd.DataFrame({"id": tail(t[key]), "label": t.label})
+    assert t.id.is_unique, stem
+    t.to_csv(O / out, **kw)
+_, ro = rd("q3-orchestras-*.csv")
+ro = pd.DataFrame({"event": tail(ro.event), "orch": tail(ro.orch), "orch_label": ro.orchLabel}).drop_duplicates()
+ro.to_csv(O / "orchestra_roles.csv", **kw)
 print(len(ev), "events,", len(wp), "work performances,", len(comp), "composers,", len(raw), "raw files")

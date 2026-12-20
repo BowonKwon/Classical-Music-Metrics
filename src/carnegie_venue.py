@@ -8,14 +8,15 @@ Every CSV written here carries values before rounding; rounding is for display.
 Tables that are not published (the full name crosswalk and tables waiting for further data) go to the second
 output folder.
 
-New York Philharmonic events in the hall's records are found by two routes: the event title and the presenter
-record. The records used here carry no performer field. If an earlier extract with orchestra roles is present
-under {raw archives}/carnegiehall/events/, a three-route variant is written to the unpublished folder for
-comparison; the published tables never depend on it.
+New York Philharmonic events in the hall's records are found by three routes: the event title, the presenter
+record, and the orchestra role (orchestra record names/24999, "New York Philharmonic"; looked up on 2026-12-19
+and applied only to events in the November 19 list). The two-route variant of version 1.23 is kept as a reference.
+
+Rooms: the location of each event is put in one of three groups (main hall, recital hall, Zankel Hall) or "other",
+by record number (carnegie_venue_rules.HALLS); three of the measures are repeated by room.
 
 Run: python -I -B carnegie_venue.py {folded tables} {repository root} {output folder} {folder for unpublished tables} [{raw archives}]
 """
-import glob
 import json
 import re
 import sys
@@ -26,7 +27,7 @@ import pandas as pd
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from carnegie_venue_rules import ORDER as KIND_ORDER, STUDENT  # noqa: E402
+from carnegie_venue_rules import HALLS, NYPHIL_ORCH, ORDER as KIND_ORDER, STUDENT  # noqa: E402
 from name_match import crosswalk, invert  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -34,8 +35,7 @@ D, W, O, PV = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.
 O.mkdir(parents=True, exist_ok=True)
 PV.mkdir(parents=True, exist_ok=True)
 RAW = Path(sys.argv[5]) if len(sys.argv) > 5 else W / "data/raw"   # the raw archives, when kept elsewhere
-UNPUBLISHED = {"kind_shares_without_none.csv", "kind_overall.csv", "top10_share_by_organizer.csv", "name_crosswalk.csv",
-               "nyphil_comparison_three_routes.csv", "nyphil_overlap_three_routes.csv"}
+UNPUBLISHED = {"kind_shares_without_none.csv", "kind_overall.csv", "name_crosswalk.csv"}
 log = []
 
 
@@ -104,6 +104,29 @@ SC = ["ORCH", "CHORORCH", "CHORAL", "CHAMBER", "RECITAL"]
 ev["scope"] = ev.cls.isin(SC) & ~ev.f_genre
 CLS = ["ORCH", "CHORORCH", "BAND", "CHORAL", "CHAMBER", "RECITAL", "EDU", "MIXED", "NONMUSIC", "NONE"]
 
+# rooms: every location number must have a name in the lookup
+vn = pd.read_csv(D / "venues.csv", dtype=str, keep_default_na=False)
+VLAB = dict(zip(vn.id, vn.label))
+assert set(ev.location) <= set(VLAB), set(ev.location) - set(VLAB)
+H2G = {v: g for g, vs in HALLS.items() for v in vs}
+assert set(H2G) <= set(VLAB)
+ev["hall"] = ev.location.map(lambda v: H2G.get(v, "OTHER"))
+HG = list(HALLS)
+
+# genre names: which genre values took events of the five kinds out of the classical scope
+gn = pd.read_csv(D / "genres.csv", dtype=str, keep_default_na=False)
+GLAB = dict(zip(gn.id, gn.label))
+assert GLAB.get("genres/33") == "opera", "the classical-scope rule keeps genre 33 as opera"
+five = ev[ev.cls.isin(SC)]
+gx = five.assign(g=five.genres.str.split("|")).explode("g")
+gx = gx[gx.g != ""]
+assert set(gx.g) <= set(GLAB), set(gx.g) - set(GLAB)
+gt = gx.groupby("g").agg(events=("event", "nunique"), removed=("f_genre", "sum")).reset_index()
+gt["label"] = gt.g.map(GLAB)
+gt["kept"] = gt.events - gt.removed
+save(gt.sort_values(["events", "g"], ascending=[False, True])[["g", "label", "events", "removed", "kept"]].rename(columns={"g": "genre"}),
+     "genres_in_five_kinds.csv")
+
 # ---------------------------------------------------------------- late-registered events
 recent = ev[ev.day >= "2019-08-01"]
 T = int(recent.event_id.quantile(0.01))
@@ -143,8 +166,37 @@ save((100 * nn.div(nn.sum(axis=1), axis=0)).add_prefix("pct_").reset_index(), "k
 overall = (100 * ev.cls.value_counts(normalize=True)).reindex(CLS)
 save(overall.rename("pct").rename_axis("class").reset_index(), "kind_overall.csv")
 
+# ---------------------------------------------------------------- rooms: the list, events, kinds of event
+hl = ev.groupby("location").agg(events=("event", "size"), first_day=("day", "min"), last_day=("day", "max")).reset_index()
+hl["label"] = hl.location.map(VLAB)
+hl["group"] = hl.location.map(lambda v: H2G.get(v, "OTHER"))
+save(hl.sort_values(["events", "location"], ascending=[False, True])[["location", "label", "group", "events", "first_day", "last_day"]], "halls.csv")
+eh = ev.groupby(["decade", "hall"]).agg(events=("event", "size"), late=("late", "sum")).reset_index()
+eh["late_share_pct"] = 100 * eh.late / eh.events
+save(eh.rename(columns={"hall": "group"}), "events_by_hall.csv")
+MIN_EV = 500     # a room-decade cell with fewer events gives no shares
+kh = []
+for g_ in HG:
+    eg = ev[ev.hall == g_]
+    t_, s_ = i1(eg)
+    _, s2_ = i1(eg[~eg.late])
+    s2_ = s2_.reindex(s_.index)
+    df_ = (s_ - s2_).abs()
+    mx_ = df_.max(axis=1)
+    o_ = s_.add_prefix("pct_")
+    o_.insert(0, "events", t_.sum(axis=1))
+    o_.insert(0, "group", g_)
+    o_["late_share_pct"] = eg.groupby("decade").late.mean().mul(100)
+    o_["maxdiff_pp"] = mx_
+    o_["maxdiff_class"] = df_.idxmax(axis=1).where(df_.eq(mx_, axis=0).sum(axis=1) == 1, "none")
+    o_["flag_backfill"] = (mx_ >= 5.0).astype(object)
+    small = o_.events < MIN_EV
+    o_.loc[small, [c for c in o_.columns if c.startswith("pct_")] + ["maxdiff_pp", "maxdiff_class", "flag_backfill"]] = np.nan
+    kh.append(o_.reset_index())
+save(pd.concat(kh, ignore_index=True), "kind_shares_by_hall.csv")
+
 # ---------------------------------------------------------------- unit U = (event, work)
-w = wp.merge(ev[["event", "decade", "season_start", "sdec", "cls", "scope", "late", "f_student", "organizers", "label"]],
+w = wp.merge(ev[["event", "decade", "season_start", "sdec", "cls", "scope", "late", "f_student", "organizers", "label", "hall"]],
              on="event", suffixes=("", "_e"))
 w["decade"] = w["decade_e"]
 w["ukey"] = np.where(w.work != "", w.event + "#" + w.work, w.wp)
@@ -161,18 +213,12 @@ ny = pd.DataFrame(rows)
 lab = ev.label.str.contains(r"^(?:New York Philharmonic|New York Philarmonic|Philharmonic Society of New York|Philharmonic[- ]Symphony)",
                             case=False, regex=True)
 org2 = ev.organizers.str.split("|").map(lambda L: bool(set(L) & {"names/191", "names/50"}))
-o6 = []
-for f in sorted(glob.glob(str(RAW / "carnegiehall/events/page-*.json"))):
-    for b in json.load(open(f, encoding="utf-8"))["results"]["bindings"]:
-        o6.append({k: v["value"] for k, v in b.items()})
-HAS_ROLE = bool(o6)
-role = set()
-if HAS_ROLE:
-    o6 = pd.DataFrame(o6)
-    o6["event"] = o6.ev.str.replace("http://data.carnegiehall.org/", "", regex=False)
-    role = set(o6[o6.orgLabel.fillna("").str.contains("New York Philharmonic")].event)
-ev["nyp"] = lab | org2                        # routes 1 and 2 (event title, presenter record)
-ev["nyp3"] = ev.nyp | ev.event.isin(role)     # plus route 3 (orchestra role in the earlier extract); unpublished variant
+ro = pd.read_csv(D / "orchestra_roles.csv", dtype=str, keep_default_na=False)
+ro_in = ro[ro.event.isin(ev.event)]           # roles looked up a month later: events not in the November list are left out
+role = set(ro_in[ro_in.orch == NYPHIL_ORCH].event)
+r3 = ev.event.isin(role)
+ev["nyp12"] = lab | org2                      # routes 1 and 2 (event title, presenter record): version 1.23, kept as a reference
+ev["nyp"] = ev.nyp12 | r3                     # plus route 3 (orchestra role names/24999)
 nyN = ny[ny.orchestra == "New York Philharmonic"]
 
 
@@ -190,13 +236,13 @@ def overlap_stats(mask):
             "pairable_loose": int(np.minimum(jb.c, jb.n).sum())}      # the smaller count on every shared date
 
 
-r8 = {"route1_label": int(lab.sum()), "route2_organizer": int(org2.sum())}
-r8.update(overlap_stats(ev.nyp))
-save(pd.DataFrame([r8]), "nyphil_overlap.csv")
-if HAS_ROLE:
-    r83 = {"route1_label": int(lab.sum()), "route2_organizer": int(org2.sum()), "route3_role": int(ev.event.isin(role).sum())}
-    r83.update(overlap_stats(ev.nyp3))
-    save(pd.DataFrame([r83]), "nyphil_overlap_three_routes.csv")
+r8 = []
+for nm_, col_ in [("1+2+3", "nyp"), ("1+2", "nyp12")]:
+    rr_ = {"routes": nm_, "route1_label": int(lab.sum()), "route2_organizer": int(org2.sum()), "route3_role": int(r3.sum()),
+           "route3_only": int((r3 & ~ev.nyp12).sum())}
+    rr_.update(overlap_stats(ev[col_]))
+    r8.append(rr_)
+save(pd.DataFrame(r8), "nyphil_overlap.csv")
 ev["nysym"] = ev.label.str.contains(r"^New York Symphony", case=False) | ev.organizers.str.contains(r"(?:^|\|)names/260(?:$|\|)")
 
 al = pd.read_csv(W / "data/aliases/nyphil_composers.csv", dtype=str)
@@ -274,7 +320,7 @@ save(pd.DataFrame(r9, columns=["subset", "real_wp", "matched_share"]), "name_mat
 save(real_w.method.value_counts().rename_axis("method").reset_index(name="real_wp"), "name_match_methods.csv")
 
 u = u.merge(comp[["creator", "matched", "key", "wd_has", "wd_death"]], on="creator", how="left")
-u = u.merge(ev[["event", "nyp", "nyp3", "nysym"]], on="event")
+u = u.merge(ev[["event", "nyp", "nyp12", "nysym"]], on="event")
 us = u[u.scope]
 a = pd.concat([us.assign(grp="SCOPE"), us.assign(grp=us.cls)])
 
@@ -326,6 +372,16 @@ save(i2(us[~us.f_student].assign(grp="SCOPE"), "no_student"), "top10_share_witho
 x = us[us.year >= 1961].copy()
 x["grp"] = np.where(x.organizers.str.contains(r"(?:^|\|)names/271(?:$|\|)", regex=True), "ORG271", "OTHER")
 save(i2(x, "org_1961"), "top10_share_by_organizer.csv")
+
+# rooms: the top-ten share at all classical events, with the check without late-registered events
+hb = i2(us.assign(grp=us.hall)[us.hall.isin(HG)], "all")
+ul = us[~us.late]
+hbl = i2(ul.assign(grp=ul.hall)[ul.hall.isin(HG)], "excl_late")
+hb = hb.merge(hbl[["decade", "group", "U_named", "top10_med", "top10_lo", "top10_hi"]].rename(
+    columns={"U_named": "U_named_x", "top10_med": "top10_med_x", "top10_lo": "top10_lo_x", "top10_hi": "top10_hi_x"}), on=["decade", "group"], how="left")
+both_ = hb.top10_med.notna() & hb.top10_med_x.notna()
+hb["late_overlap"] = pd.Series(~((hb.top10_lo > hb.top10_hi_x) | (hb.top10_lo_x > hb.top10_hi)), dtype=object).where(both_, np.nan)
+save(hb.drop(columns="set"), "top10_share_by_hall.csv")
 
 # ---------------------------------------------------------------- composers per cell (real and partly identified)
 rp_all = a[a.ccls.isin(["real", "partial"])].copy()
@@ -394,6 +450,7 @@ def i4(df):
 
 
 save(i4(a), "work_age.csv")
+save(i4(us.assign(grp=us.hall)[us.hall.isin(HG)]), "work_age_by_hall.csv")
 
 # ---------------------------------------------------------------- comparison with the NY Phil
 rr5 = u[(u.ccls == "real") & u.scope]
@@ -460,10 +517,9 @@ def i5(classes, tag, nyp_col="nyp", fixed_ref=None):
 
 
 save(i5(["ORCH"], "ORCH"), "nyphil_comparison.csv")
+save(i5(["ORCH"], "ORCH_routes12", "nyp12"), "nyphil_comparison_routes12.csv")      # version 1.23: routes 1 and 2 only
 # sensitivity: choral-orchestral events added. ref_*: the reference widened too; ref_fixed_*: the reference kept on orchestral events
 save(i5(["ORCH", "CHORORCH"], "ORCH+CHORORCH", fixed_ref=["ORCH"]), "nyphil_comparison_with_choral.csv")
-if HAS_ROLE:
-    save(i5(["ORCH"], "ORCH_three_routes", "nyp3"), "nyphil_comparison_three_routes.csv")
 
 # ---------------------------------------------------------------- totals
 cls_counts = wp.ccls.value_counts().to_dict()
@@ -478,7 +534,19 @@ tot = {"events": len(ev), "work_performances": len(wp), "U": len(u), "first_day"
        "multi_description_events": int(ev.descriptions.str.contains(r"\|").sum()),
        "location_records": len({v for s_ in ev.location for v in s_.split("|") if v}),
        "events_no_description": int((ev.descriptions == "").sum()),
-       "real_wp": len(real_w), "real_wp_matched_share": float(real_w.matched.mean())}
+       "real_wp": len(real_w), "real_wp_matched_share": float(real_w.matched.mean()),
+       "genre_names": len(GLAB),
+       "crh_after_weill": int(((ev.location == "venues/94042") & (ev.day >= ev[ev.location == "venues/1"].day.min())).sum()), "orchestra_roles": len(ro), "orchestra_roles_events_not_in_list": int((~ro.event.isin(ev.event)).sum()),
+       "route3_events": int(r3.sum()), "route3_only_events": int((r3 & ~ev.nyp12).sum()),
+       "events_in_hall_groups": {g_: int((ev.hall == g_).sum()) for g_ in HG + ["OTHER"]},
+       "organizer_271_first_day": ev[ev.organizers.str.contains(r"(?:^|\|)names/271(?:$|\|)", regex=True)].day.min(),
+       "scope_events_1961_on": int((ev.scope & (ev.year >= 1961)).sum()),
+       "scope_events_1961_on_org258": int((ev.scope & (ev.year >= 1961) & ev.organizers.str.contains(r"(?:^|\|)names/258(?:$|\|)")).sum()),
+       "scope_events_1961_on_org7": int((ev.scope & (ev.year >= 1961) & ev.organizers.str.contains(r"(?:^|\|)names/7(?:$|\|)")).sum()),
+       "scope_events_1961_on_org271_shared": int((ev.scope & (ev.year >= 1961) & ev.organizers.str.contains(r"(?:^|\|)names/271(?:$|\|)") & ev.organizers.str.contains(r"\|", regex=True)).sum()),
+       "chamber_music_hall_after_crh": int(((ev.location == "venues/2") & (ev.day >= ev[ev.location == "venues/94042"].day.min())).sum()),
+       "scope_events_1961_on_no_organizer": int((ev.scope & (ev.year >= 1961) & (ev.organizers == "")).sum()),
+       "scope_events_1961_on_org271": int((ev.scope & (ev.year >= 1961) & ev.organizers.str.contains(r"(?:^|\|)names/271(?:$|\|)", regex=True)).sum())}
 flat = []
 for k_, v_ in tot.items():
     flat += [(f"{k_}.{k2}", v2) for k2, v2 in v_.items()] if isinstance(v_, dict) else [(k_, v_)]
