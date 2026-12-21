@@ -26,8 +26,8 @@ from registry import LAYERS, METRICS, SOURCES
 
 ROOT = Path(__file__).resolve().parent.parent  # repository root; default paths do not depend on the working directory
 
-VERSION = "1.24"
-BUILD_DATE = "2026-12-19"
+VERSION = "1.24.1"
+BUILD_DATE = "2026-12-20"
 REPO = "https://github.com/BowonKwon/Classical-Music-Metrics"
 CHANGELOG = [
     ("1.0", "2026-10-31", "바흐·베토벤 악보 14지표, 연주 6지표, 뉴욕 필 레퍼토리 4지표.", "Bach and Beethoven: 14 score metrics, 6 performance metrics, 4 NY Phil repertoire metrics."),
@@ -101,10 +101,12 @@ CHANGELOG = [
      "Display only. The interval table of 'Before you start' is held to 80% of the screen height with its header row fixed at the top, so the horizontal scrollbar is always on screen and the upper rows can be scrolled sideways too. No values changed."),
     ("1.22.3", "2026-11-25", "그래프 설명을 풀어 썼다. 그래프마다 위에 무엇을 그린 그림인지 한 줄을 두고, 아래에 「한눈에」 「그림 보는 법」 「숫자 하나 읽어 보기」 「잘못 읽기 쉬운 것」 「낱말 풀이」를 필요한 만큼 나누어 적었다. 문장 속 수는 그림과 같은 자료에서 계산해 넣었다. 같은 틀로 그리는 그림(지표 면, 작곡가 면, 음계 띠 등)은 틀마다 같은 설명에 그 그림의 값을 끼웠다. 이름만 있던 축 몇 곳(bpm, ×, 코사인, 상위 10명의 몫)에 무엇을 재는지와 어느 쪽이 큰지를 적었다. 그림 앞 단락이나 캡션은 「그림 보는 법」으로 옮겼는데, 대부분 글자 그대로이고 몇 곳은 줄이거나 한 문장을 더했다. 설명 문장은 별도 AI 모델이 자료와 대조했고, 그 지적으로 여러 곳을 바로잡았다 — 공동 1위·꼴찌를 적고(다섯까지는 모두, 여섯 이상이면 이름 셋과 전체 수), 베토벤 템포 차는 악장 끝(코다)에서 잰 값이라고 밝히고, 소프트 페달의 95% 구간(윌슨 구간)과 악단 비교의 재표집 범위를 구별하고, 실측 띠의 표준편차 막대를 초록이라고 바로 적었다. 베토벤 실연 시간 그림의 막대 이름은 「♩=」 대신 「MM=」으로 적는다(표기 숫자가 어느 음표의 박인지는 악장마다 다르고 자료에는 숫자만 있다). A음 그림의 굵은 선은 점이 5개 미만인 구간에서 끊었다. 두 번째 대조의 지적으로 실연 시간 그림의 이론 시간 계산(구간마다 첫째 괄호 마디를 빼고 더한다), 페달 비율의 분모(파일마다 잰 뒤 더한다), 여성 작곡가 점유율 가운데 값의 분모, 실측 띠 본문의 막대 색(초록), 점 그림의 겹침 설명, Ellis 표 II 에 관한 서술을 고쳤다. 세 번째 대조의 지적으로 ASAP 자료의 출처를 MAESTRO 와 이어진 파일(e-콩쿠르 녹음)과 출처를 따로 확인하지 않은 파일로 나눠 적고, 페달 지표가 쓰는 파일 범위(정렬과 상관없이 456파일·359녹음)를 출처 단락에 바로 적고, 여성 작곡가 점유율의 세 값을 각각의 식으로 적었다. 네 번째 대조의 지적으로 출처 단락 첫 문장을 456파일 전체의 소개로 하고 박 단위 지표가 쓰는 444파일을 따로 적었으며, 359녹음을 세는 방법(같은 MAESTRO 경로는 합치고 경로가 없는 파일은 하나를 한 건으로)과 MAESTRO 의 출처(Hawthorne 외 2019)를 적고, 읽기용 판의 템포 산포 문장을 변동계수의 가운데 값으로 바꿨다. 실연 시간 그림은 막대 이름이 길어져 0 축과 막대 폭이 조금 옮겨졌고(값은 그대로), 접은 풀이의 제목에 쓰는 스타일을 더했다. 데이터 값과 판정 규칙은 바뀌지 않았다.",
      "Chart notes written out. Every chart has a line above saying what it draws, and below it, as needed, In short, How the chart works, Reading one value, Easy to misread and Terms. The numbers in these sentences are computed from the same data as the chart. Charts drawn from one template (metric pages, composer pages, scale rulers and others) share one set of notes with that chart's values filled in. A few axes that carried only a symbol (bpm, ×, cosine, top-ten share) now say what they measure and which way is more. Paragraphs and captions that stood before a chart moved into How the chart works, mostly word for word, a few shortened or given one more sentence. The notes were checked against the data by a separate AI model, and several were corrected on its findings: tied highs and lows are named (all of them up to five; with six or more, three names and the number of the rest), the Beethoven tempo difference is said to be measured at the end of the movement (the coda), the 95% interval of the soft pedal (a Wilson interval) is told apart from the resampling range on the orchestra page, and the standard-deviation bars of the measured rulers are called green, as drawn. The bar labels of the Beethoven duration chart read 'MM=' instead of '♩=' (which note value the number counts differs by movement, and the data hold the number only). The thick line of the a′ chart now breaks at bins with fewer than five dots. On a second check, the notes were corrected for the theoretical time of the duration chart (section by section, first-ending bars left out), the denominator of the pedal share (measured per file, then added up), the denominator of the middle value of the women composers' share, the color of the bars in the text of the measured rulers (green), the description of overlap in dot charts, and what is said of Ellis's Table II. After the third check, the ASAP source is described as files linked to MAESTRO (e-Competition recordings) and files whose source was not checked, the source paragraph states the files the pedal metrics use (all 456 files, 359 recordings, aligned or not), and the three values of the women composers' share each have their own formula. After the fourth check the source paragraph opens with all 456 files and states the 444 used by beat-level metrics separately, says how the 359 recordings are counted (files sharing a MAESTRO path are joined, each file without one is one recording) and cites MAESTRO (Hawthorne et al. 2019), and the reading edition states the tempo spread as the middle coefficient of variation. In the duration chart the longer bar labels move the zero axis and the bar widths slightly (values unchanged), and a style for the headings of folded notes was added. No data value or rule changed."),
-    ("1.23", BUILD_DATE, "「카네기홀」 면을 신설했다. 뉴욕 카네기홀이 공개한 공연 기록(CC0, 1891~2026년, 공연 64,855건)으로 한 공연장에서 무엇이 공연되었는지를 10년 단위로 센다: 공연의 종류, 작곡가 쏠림(곡 수를 맞춘 상위 열 명의 몫), 공연 당시 살아 있던 작곡가의 몫, 연주된 곡의 나이, 그리고 뉴욕 필 공연 기록과의 비교(표). 기록 번호로 미루어 보면 옛 공연이 목록에 나중에 보태져, 연대별 공연 수의 변화는 무대의 변화로 읽지 않는다. 집계 표 25개와 받은 원자료 파일 83개의 SHA-256 해시 목록을 데이터 면에 실었고, 원 기록은 다시 싣지 않는다. 메뉴 항목이 하나 늘어 머리글이 화면에 남는 폭을 다시 쟀다(한국어 1,460px 이상, 영어 1,980px 이상). 다른 면의 값과 글은 바뀌지 않았다.",
+    ("1.23", "2026-12-19", "「카네기홀」 면을 신설했다. 뉴욕 카네기홀이 공개한 공연 기록(CC0, 1891~2026년, 공연 64,855건)으로 한 공연장에서 무엇이 공연되었는지를 10년 단위로 센다: 공연의 종류, 작곡가 쏠림(곡 수를 맞춘 상위 열 명의 몫), 공연 당시 살아 있던 작곡가의 몫, 연주된 곡의 나이, 그리고 뉴욕 필 공연 기록과의 비교(표). 기록 번호로 미루어 보면 옛 공연이 목록에 나중에 보태져, 연대별 공연 수의 변화는 무대의 변화로 읽지 않는다. 집계 표 25개와 받은 원자료 파일 83개의 SHA-256 해시 목록을 데이터 면에 실었고, 원 기록은 다시 싣지 않는다. 메뉴 항목이 하나 늘어 머리글이 화면에 남는 폭을 다시 쟀다(한국어 1,460px 이상, 영어 1,980px 이상). 다른 면의 값과 글은 바뀌지 않았다.",
      "New page: Carnegie Hall. The hall's public performance records (CC0, 1891-2026, 64,855 events) are used to count, decade by decade, what was put on at one concert hall: the kinds of event, concentration on a few composers (the top-ten share at equal numbers of works), the share of composers alive at the time, the age of the works, and a comparison with the New York Philharmonic performance history (a table). Judging by record numbers, old events were added to the record later, so changes in the number of events per decade are not read as changes on the stage. The 25 aggregate tables and a list of SHA-256 hashes of the 83 downloaded files are on the data page; the raw records are not republished. With one more menu entry, the width from which the header stays on screen was measured again (1,460px in Korean, 1,980px in English). No value or text on any other page changed."),
-    ("1.24", BUILD_DATE, "「카네기홀」 면에 6절 「홀별로, 그리고 누가 연 공연인가」를 더했다. 2026년 12월 19일에 따로 받은 홀 · 장르 · 주최의 이름과 출연 악단 기록(모두 CC0)을 썼다. 공연 기록은 11월 19일 판 그대로다. 6절은 본홀 · 리사이틀홀 · 잰클홀의 연대별 공연 수와 뒤늦게 등록된 몫, 공연 종류, 작곡가 쏠림, 곡의 나이를 나란히 두고, 1961년 이후 고전음악 공연을 카네기홀 주최와 그 밖 주최로 나누어 작곡가 쏠림을 견준다. 뒤늦게 등록된 몫이 홀마다 크게 달라 홀 사이에는 추세 판정을 하지 않는다. 5절은 뉴욕 필 공연을 가려내는 단서에 출연 악단 기록을 더해 셋으로 했다. 뉴욕 필 공연이 5,028건에서 5,083건으로, 뉴욕 필 기록과 날짜가 겹치는 몫이 98.0%에서 98.8%로 바뀌었고, 코사인 값은 소수 셋째 자리에서 움직였으나 「참고값보다 낮은가」의 답과 값을 싣는 연대는 그대로다. 1.23 의 두 단서 값은 데이터 면에 참고로 남겼다. 장르 칸의 번호가 이름으로 확인되어(33번 = opera) 「확인 전」 표시를 걷었고, 고전음악 공연의 범위는 바뀌지 않았다. 2~4절의 값은 바뀌지 않았다. 자료와 한계 절은 7절, 방법 절은 8절이 되었다. 집계 표 9개를 더해 34개가 되었고, 받은 원자료 파일 목록은 89개가 되었다. 다른 면의 값과 글은 바뀌지 않았다.",
+    ("1.24", "2026-12-19", "「카네기홀」 면에 6절 「홀별로, 그리고 누가 연 공연인가」를 더했다. 2026년 12월 19일에 따로 받은 홀 · 장르 · 주최의 이름과 출연 악단 기록(모두 CC0)을 썼다. 공연 기록은 11월 19일 판 그대로다. 6절은 본홀 · 리사이틀홀 · 잰클홀의 연대별 공연 수와 뒤늦게 등록된 몫, 공연 종류, 작곡가 쏠림, 곡의 나이를 나란히 두고, 1961년 이후 고전음악 공연을 카네기홀 주최와 그 밖 주최로 나누어 작곡가 쏠림을 견준다. 뒤늦게 등록된 몫이 홀마다 크게 달라 홀 사이에는 추세 판정을 하지 않는다. 5절은 뉴욕 필 공연을 가려내는 단서에 출연 악단 기록을 더해 셋으로 했다. 뉴욕 필 공연이 5,028건에서 5,083건으로, 뉴욕 필 기록과 날짜가 겹치는 몫이 98.0%에서 98.8%로 바뀌었고, 코사인 값은 소수 셋째 자리에서 움직였으나 「참고값보다 낮은가」의 답과 값을 싣는 연대는 그대로다. 1.23 의 두 단서 값은 데이터 면에 참고로 남겼다. 장르 칸의 번호가 이름으로 확인되어(33번 = opera) 「확인 전」 표시를 걷었고, 고전음악 공연의 범위는 바뀌지 않았다. 2~4절의 값은 바뀌지 않았다. 자료와 한계 절은 7절, 방법 절은 8절이 되었다. 집계 표 9개를 더해 34개가 되었고, 받은 원자료 파일 목록은 89개가 되었다. 다른 면의 값과 글은 바뀌지 않았다.",
      "Carnegie Hall page: new section 6, By room, and by presenter. It uses the names of rooms, genres and presenters and the orchestra records (all CC0) looked up separately on December 19, 2026; the event records are those of November 19. Section 6 sets side by side, for the main hall, the recital hall and Zankel Hall, the events per decade and the share registered late, the kinds of event, concentration on a few composers and the age of the works, and compares concentration at classical events from 1961 on between the hall's own presentations and other presenters. The share of events registered late differs widely between rooms, so no trend is judged between them. Section 5 now picks out the New York Philharmonic's events by three clues, the orchestra record added. The Philharmonic events went from 5,028 to 5,083 and the share of dates shared with the Philharmonic's archive from 98.0% to 98.8%; the cosines moved in the third decimal place, while the answers to \"below the reference?\" and the decades shown stayed the same. The two-clue values of 1.23 are kept on the data page for reference. The genre numbers are now confirmed by name (33 = opera), so the \"not yet confirmed\" notes are gone; the range of classical events did not change. Sections 2 to 4 did not change. The data and limits section is now section 7, the method section 8. Nine aggregate tables were added, 34 in all, and the list of downloaded files now has 89 entries. No value or text on any other page changed."),
+    ("1.24.1", BUILD_DATE, "낱말 풀이를 넓혔다. 근음 · 전위 · 감7화음 · 종지(정격 · 반종지 · 변격 · 위종지) · 국소 조 · 이명동음 · 반음계와 온음계 · 셈여림 · 음가 · 4분음표 · 코다 · 통주저음, 그리고 표준편차 · 변동계수 · 순위 상관 · 피어슨 상관 · 백분위 · 로그 값을 그 말을 쓰는 면에서 풀었다. 지표 면과 작곡가 면에만 있던 낱말 풀이를 주제 면(화성 · 지도 · 낭만 · 소나타 · 읽기 · 카네기홀 등)에도 붙였다. 로마 숫자 화음 이름(으뜸화음 · 버금딸림화음 · 딸림화음), 자리바꿈의 첫째 · 둘째 · 셋째, 중앙값 · 사분위 풀이도 그 말을 쓰는 주제 면에 붙였다. 면이 이미 제 말로 풀어 둔 낱말은 대부분 거듭 풀지 않는다(첫 면에는 풀이를 두지 않고, 방법 면은 풀이를 맨 끝에 둔다). 한국어 면에 영어로 남아 있던 표 머리(작곡가 면의 「share」, 연주 지표 면의 Piece · perf. · tempo (median) · Conductor · Style · Rec. · rectified · Movement 등, 방법 면의 대조 표, 데이터 면의 File · rows)를 한국어로 바꾸고, 지휘자 표의 양식 칸을 다른 표와 같은 이름(낭만파 · 시대연주 영향 · 시대연주, 영어판은 HIP-influenced · HIP)으로 적었다. 완전 정격 종지 정의에 PAC 의 원말과, 주석 기준대로 베이스와 위 성부가 모두 으뜸음으로 끝난다는 조건을 적었다. 반음계 비율 정의의 「임시표가 붙는 음」을 「대개 임시표로 표시되는 음」으로 고쳤다(같은 마디에서 앞의 임시표가 계속 유효하면 다시 적지 않아도 된다). 「지역 조」와 「국소 조」로 갈려 있던 local key 의 이름을 「국소 조」로 맞췄다. 그림과 표의 값은 그대로다.",
+     "More terms explained: root, inversion, diminished seventh, cadence (authentic, half, plagal, deceptive), local key, enharmonic, chromatic and diatonic, dynamics, note value, quarter note, coda and basso continuo, and standard deviation, coefficient of variation, rank and Pearson correlation, percentile and logarithm, on the pages that use them. The term notes that metric and composer pages had now also appear on the topic pages (Harmony, Map, Romantic, Sonatas, Reading, Carnegie Hall and others); Roman-numeral chord names (tonic, subdominant, dominant), the three inversions, median and quartiles are also explained on the topic pages that use them; a term the page already explains in its own words is mostly not explained again (the home page carries no term notes, and the method page has them at the end). In the conductor table of the coda-tempo page the style column now uses the same names as the other tables (HIP-influenced, HIP), the PAC definition spells out the abbreviation and, as the annotation standard does, requires both bass and top voice to end on the tonic; and the chromatic-ratio definition now says such notes are usually marked with an accidental (within a bar an earlier accidental may stay in force without being written again). The Korean pages' table headers left in English were translated. No value in any chart or table changed."),
 ]
 
 # categorical palette (validated reference palette, slots 1-3), light/dark
@@ -314,10 +316,74 @@ def formula_html(text: str, lang: str) -> str:
 
 
 TERM_GLOSS = {  # 1.18.1: first gloss of a music term, placed under the lead of each metric page that uses it
-    "ko": [("코랄", "「코랄」은 루터교 회중 찬송가와 그 선율이다. 이 사이트의 바흐 코랄은 그 선율에 네 성부 화성을 붙인 짧은 곡이다."),
-           ("시즌", "「시즌」은 악단의 한 해 공연 주기다. 보통 가을에 시작해 이듬해까지 이어지므로 「2025–26」처럼 두 해로 적는다.")],
-    "en": [("chorale", "A chorale is a Lutheran congregational hymn and its tune; the Bach chorales on this site are short four-part harmonizations of such tunes."),
-           ("season", "A season is the yearly cycle of an orchestra's concerts; it usually starts in the fall and runs into the next year, hence labels such as 2025–26.")],
+    # 1.24.1: more music and statistics terms; topic pages get the same paragraph (page(), under the lead or the 'At a glance' box)
+    "ko": [("코랄", "「코랄」은 루터교 회중 찬송가와 그 선율이다. 이 사이트의 바흐 코랄은 그 선율에 네 성부(소프라노·알토·테너·베이스) 화성을 붙인 짧은 곡이다."),
+           ("시즌", "「시즌」은 악단의 한 해 공연 주기다. 보통 가을에 시작해 이듬해까지 이어지므로 「2025–26」처럼 두 해로 적는다."),
+           ("근음", "「근음」(밑음)은 화음을 3도씩(음계에서 한 음씩 건너뛰며) 쌓아 놓았을 때 맨 아래가 되는 음으로, 화음의 이름이 된다(도·미·솔 화음의 도). 실제로 맨 아래에서 울리는 음과 다를 수 있다."),
+           ("전위", "「전위」(자리바꿈)는 근음이 아닌 음을 베이스(맨 아래 음)에 둔 화음이다. 베이스에 3음이 오면 첫째, 5음이면 둘째, 7음이면 셋째 자리바꿈이다."),
+           ("감7화음", "「감7화음」은 단3도(반음 셋)를 세 번 쌓은 네 음 화음이다(시·레·파·라♭)."),
+           ("딸림화음", "로마 숫자는 그 조의 몇째 음 위에 쌓은 화음인지를 가리킨다(대문자는 장3화음, 소문자는 단3화음). 장조에서 「으뜸화음」(I)은 첫째 음, 「버금딸림화음」(IV)은 넷째 음, 「딸림화음」(V)은 다섯째 음 위의 화음이고, 단조에서는 흔히 i · iv · V 로 적는다."),
+           ("종지", "「종지」는 악구를 끝맺는 화음 진행이다. 딸림화음에서 으뜸화음으로 가는 것(장조 V–I, 단조 V–i)을 「정격 종지」라 하고, 그 끝에서 베이스와 위 성부가 모두 으뜸음에 닿으면 「완전 정격 종지」(PAC)다."),
+           ("위종지", "「반종지」는 딸림화음에서 멈추는 종지, 「변격」 종지는 버금딸림화음(IV)에서 으뜸화음으로 가는 종지, 「위종지」는 딸림화음 뒤에 으뜸화음 대신 다른 화음이 오는 종지다."),
+           ("국소 조", "「국소 조」(local key)는 주석자가 그 대목의 화음을 읽는 기준으로 삼은 조다. 악장의 으뜸조와 같을 수도 있고, 잠깐 다른 조를 강조하는 대목은 흔히 국소 조를 그대로 둔 채 따로 표시한다."),
+           ("이명동음", "「이명동음」(딴이름 한소리)은 이름은 다르지만 12평균율에서 높이가 같은 음이다(올림 다 C♯과 내림 라 D♭)."),
+           ("반음계", "반음계 비율에서 「반음계」 음은 그 마디의 조표가 정하는 일곱 음 밖의 음이다(단조에서 반음 올린 이끎음도 여기에 든다). 그 일곱 음 안의 음은 「온음계」 음이다."),
+           ("셈여림", "「셈여림」은 소리를 여리게 또는 세게 내는 정도다."),
+           ("음가", "「음가」는 음표가 나타내는 소리의 길이다(온음표·2분음표·4분음표 등)."),
+           ("4분음표", "「4분음표」는 온음표 길이의 4분의 1인 음표다. 악보 지표에서 음표와 화음의 길이는 4분음표를 1로 센다(8분음표는 0.5). 악구와 악장의 길이는 마디로 센다."),
+           ("코다", "「코다」는 곡이나 악장의 주요 부분 뒤에 덧붙는 끝맺음 부분이다. 이 사이트의 코다 템포는 녹음 끝 무렵 한 구간에서 잰 추정치로, 형식상 코다인지를 따로 가리지 않았다."),
+           ("통주저음", "「통주저음」(바소 콘티누오)은 바로크 음악의 반주 방식으로, 적어 둔 베이스 선율 위에 건반악기 등이 화음을 채워 넣는다."),
+           ("중앙값", fig_notes.MEDIAN_TERM["ko"].replace("중앙값 — ", "「중앙값」은 ", 1)),
+           ("사분위", fig_notes.QUART_TERM["ko"].replace("1사분위·3사분위 — ", "「1사분위」·「3사분위」는 ", 1)),
+           ("표준편차", "「표준편차」는 값들이 평균에서 얼마나 떨어져 흩어져 있는가를 나타내는 수다."),
+           ("변동계수", "「변동계수」는 표준편차를 평균으로 나눈 값으로, 평균이 다른 것끼리 흩어진 정도를 견줄 때 쓴다."),
+           ("순위 상관", "「순위 상관」(스피어먼)은 두 값으로 각각 줄을 세웠을 때 그 순서가 얼마나 같은지를 −1~1로 나타낸 값이다. 1이면 순서가 같고, −1이면 정반대다. 0에 가까우면 한쪽이 커질 때 다른 쪽이 꾸준히 커지거나 작아지는 경향이 약하다."),
+           ("피어슨", "「피어슨 상관」은 두 값이 한 직선을 따라 함께 움직이는 정도를 −1~1로 나타낸 값이다."),
+           ("백분위", "「백분위」는 값을 크기 순으로 늘어놓았을 때 아래에서 몇 %째 자리에 오는 값이다. 2.5~97.5 백분위 사이에 대략 가운데 95%가 들어간다."),
+           ("길이(로그)", "「길이(로그)」는 길이 자체가 아니라 그 로그 값을 썼다는 뜻이다. 그러면 두 배 차이가 길든 짧든 같은 간격이 된다.")],
+    "en": [("chorale", "A chorale is a Lutheran congregational hymn and its tune; the Bach chorales on this site are short four-part (soprano, alto, tenor, bass) harmonizations of such tunes."),
+           ("season", "A season is the yearly cycle of an orchestra's concerts; it usually starts in the fall and runs into the next year, hence labels such as 2025–26."),
+           ("root", "The root of a chord is the note it is built up from in thirds (skipping every other note of the scale) and named after (C in C–E–G); it need not be the lowest note sounding."),
+           ("inversion", "An inversion puts a note other than the root in the bass (the lowest note): the third in the bass makes a first inversion, the fifth a second, the seventh a third."),
+           ("diminished seventh", "A diminished seventh chord stacks three minor thirds (three semitones each), four notes in all (B–D–F–A♭)."),
+           ("dominant", "Roman numerals name a chord by the scale degree it is built on (upper case a major triad, lower case a minor one): in a major key I, the tonic, is on the first degree, IV, the subdominant, on the fourth and V, the dominant, on the fifth; in a minor key they are usually written i, iv, V."),
+           ("cadence", "A cadence is a chord progression that closes a phrase; one that goes from the dominant to the tonic (V–I in major, V–i in minor) is an authentic cadence, and a perfect authentic cadence (PAC) when bass and top voice both end on the tonic."),
+           ("deceptive", "A half cadence stops on the dominant, a plagal cadence goes from the subdominant (IV) to the tonic, and a deceptive cadence follows the dominant with a chord other than the tonic."),
+           ("local key", "A local key is the key the annotator reads a passage's chords in. It may be the home key of the movement; a passage that briefly stresses another key is usually marked separately while the local key stays as it is."),
+           ("enharmonic", "Enharmonic notes have different names but the same pitch in twelve-tone equal temperament (C♯ and D♭)."),
+           ("chromatic", "In the chromatic ratio, a chromatic note lies outside the seven notes set by the key signature in force in that bar (the raised leading note of a minor key counts as one); the seven notes are the diatonic ones."),
+           ("dynamics", "Dynamics are how soft or loud the notes are played."),
+           ("note value", "A note value is the length a note stands for (whole note, half note, quarter note and so on)."),
+           ("quarter note", "A quarter note lasts a quarter of a whole note; in the score metrics the lengths of notes and chords count a quarter note as 1 (an eighth note is 0.5), while phrases and movements are measured in bars."),
+           ("coda", "A coda is a closing section added after the main body of a piece or movement; the coda tempo on this site is an estimate from one stretch near the end of a recording, not a judgement of where the formal coda starts."),
+           ("continuo", "Basso continuo is the Baroque way of accompanying: keyboard and other players fill in chords above a written bass line."),
+           ("median", fig_notes.MEDIAN_TERM["en"].replace("Median — ", "The median is ", 1)),
+           ("quartile", fig_notes.QUART_TERM["en"].replace("First and third quartile — ", "The first and third quartiles are ", 1)),
+           ("standard deviation", "The standard deviation (SD) measures how far values typically spread from their mean."),
+           ("coefficient of variation", "The coefficient of variation (CV) is the standard deviation divided by the mean, used to compare spread between things with different means."),
+           ("rank correlation", "A rank correlation (Spearman) says how alike two orderings are, from −1 to 1: 1 is the same order, −1 the reverse; near 0, there is little tendency for one to rise or fall steadily as the other rises."),
+           ("pearson", "A Pearson correlation says how closely two values move together along a straight line, from −1 to 1."),
+           ("percentile", "A percentile is the value a given percentage of the way up the ordered values; roughly the middle 95% lies between the 2.5th and 97.5th percentiles."),
+           ("length (log)", "Length (log) means the logarithm of the length was used, so that doubling is the same step whether a movement is long or short.")],
+}
+# 1.24.1: a gloss is left out where the page already explains the term in its own words
+TERM_SKIP = {
+    "ko": {"딸림화음": ["국소 조의 로마 숫자"], "전위": ["근음이 아닌 음이 베이스", "근음이 아닌 음을 베이스"], "코다": ["끝부분(코다)"], "순위 상관": ["두 줄 세우기가", "순서가 얼마나 같은지"],
+           "코랄": ["루터교 찬송가 선율에 네 성부"], "시즌": ["한 해 공연 주기"], "표준편차": ["있는가(표준편차)"],
+           "반음계": ["조표에 들어 있지 않은 음", "반음계(조표 밖 음)", "아르키타스"], "변동계수": ["표준편차 ÷ 평균", "÷ 평균(변동계수)"],
+           "중앙값": ["한가운데 값", "가운데 값(중앙값)", "가운데 두 값의 평균"], "사분위": ["4분의 1, 4분의 3 되는 자리", "(1사분위~3사분위)"]},
+    "en": {"dominant": ["5 the dominant"], "inversion": ["other than the root in the bass", "other than its root in the bass"], "coda": ["closing section (coda)", "(the coda)"],
+           "rank correlation": ["how alike the two orderings", "how alike two orderings"], "chorale": ["four-part harmonizations of lutheran hymn", "four-part setting of a lutheran hymn"],
+           "season": ["yearly cycle of concerts"], "standard deviation": ["mean (standard deviation)"], "chromatic": ["not in the key signature", "outside the key signature", "archytas"],
+           "coefficient of variation": ["standard deviation ÷ mean", "standard deviation / mean", "(sd ÷ mean)", "(the coefficient of variation)"],
+           "median": ["the middle value when", "the mean of the two middle"], "quartile": ["a quarter and three quarters of the way up", "(first to third quartile)"]},
+}
+# 1.24.1 v1: other spellings that call for the same gloss (the first term of an entry is its key)
+TERM_ALSO = {
+    "ko": {"근음": ["밑음"], "반음계": ["온음계"], "딸림화음": ["로마 숫자", "로마숫자"]},
+    "en": {"enharmonic": ["enharmonically"], "chromatic": ["chromatically", "diatonic"], "quarter note": ["quarter-note"],
+           "diminished seventh": ["diminished-seventh"], "length (log)": ["log movement length"], "standard deviation": ["sd"],
+           "coefficient of variation": ["cv"], "dominant": ["roman numeral", "roman-numeral"]},
 }
 
 
@@ -327,9 +393,42 @@ def term_gloss(body_html: str, lang: str) -> str:
     # tchaikovsky_seasons) and scripts are left out; English terms must be whole words
     prose = re.sub(r"<(table|script|style|a)\b.*?</\1>", " ", body_html, flags=re.S)
     prose = prose.replace("The Seasons", " ")  # 1.18.1 r2: Tchaikovsky's The Seasons is a work title, not an orchestra season
-    text = re.sub(r"<[^>]+>", " ", prose).lower()
-    hits = [g for term, g in TERM_GLOSS[lang] if (re.search(rf"\b{term}s?\b", text) if lang == "en" else term in text)]
-    return f"<p class='src'>{'낱말 풀이: ' if lang == 'ko' else 'Terms: '}{esc(' '.join(hits))}</p>" if hits else ""
+    text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", prose)))
+    low = text.lower()
+    if lang == "ko":
+        text = text.replace("코다이", " ")   # Kodály is not a coda
+
+    def used(term):
+        forms = [term] + TERM_ALSO[lang].get(term, [])
+        if lang == "en":
+            return any(re.search(rf"\b{re.escape(f)}s?\b", low) for f in forms)
+        return any(f in text for f in forms)
+
+    def explained(term, g):
+        head = g.split("「", 1)[1].split("」")[0] if lang == "ko" and "「" in g else None
+        if head and re.search(rf"「{re.escape(head)}」[은는이가(]", text):   # the page already has 「term」은 ... (v2: not 「term」로 in the edition notes)
+            return True
+        return any(ph.lower() in low for ph in TERM_SKIP[lang].get(term, []))
+    hits = [g for term, g in TERM_GLOSS[lang] if used(term) and not explained(term, g)]
+    return f"<p class='src terms'>{'낱말 풀이: ' if lang == 'ko' else 'Terms: '}{esc(' '.join(hits))}</p>" if hits else ""
+
+
+def with_terms(body: str, lang: str, at_end: bool = False) -> str:
+    """1.24.1: the term paragraph on a topic page, after the lead (and the 'At a glance' box when it follows the lead)."""
+    if "class='src terms'" in body:
+        return body
+    g = term_gloss(body, lang)
+    if not g:
+        return body
+    if at_end:
+        return body + g
+    m = re.search(r"<p class='lead'>.*?</p>(</div>)?", body, flags=re.S) or re.search(r"</h1>(\s*<p\b[^>]*>.*?</p>)?", body, flags=re.S)
+    if not m:
+        return g + body
+    i = m.end()
+    if body.startswith("<aside class='glance'>", i):
+        i = body.index("</aside>", i) + len("</aside>")
+    return body[:i] + g + body[i:]
 
 
 def minus(s: str) -> str:
@@ -454,6 +553,8 @@ def nav_assets(lang: str) -> tuple[str, str]:
 
 def page(lang: str, title: str, body: str, depth: int = 1, desc: str = "", active: str = "", leaf=None) -> str:
     nav_css, nav_js = nav_assets(lang)
+    if not leaf and active not in ("metrics", "composers", "home"):   # 1.24.1: topic pages explain the terms they use (metric and composer pages do it themselves)
+        body = with_terms(body, lang, at_end=(active == "method"))   # v1: the method page is a long reference; its term list goes last
     # 1.19: every section heading has an id (section_ids.py, the same in both languages) and a link to itself
     body = section_ids.add_ids(body, lang, active, title)
     if leaf:   # 1.4: breadcrumb, same-series list and previous/next on metric and composer pages
@@ -1058,14 +1159,14 @@ def main():
                 body.append(legend([(t["ptype"][k], v) for k, v in PTYPE_COLOR.items()]) + PTYPE_NOTE[lang])
                 _i, _p = fig_notes.metric_coda(items, lang, f"{int(cond['n_movements'].min())}" if cond['n_movements'].nunique() == 1 else f"{int(cond['n_movements'].min())}~{int(cond['n_movements'].max())}", H['faster_n'], H['faster_of'])
                 body.append(fig_notes.fx(svg_bars(items, '+.1f', xlabel=axis.axis(m, lang)), _i, _p, lang))   # 1.22.3: axis title names the value (was 'bpm')
-                body.append(table_html(cond, [("conductor", "Conductor", None), ("ptype", "Style", None), ("date", "Rec.", None), ("n_movements", t["n"], "d"), ("median_diff_bpm", t["median"], "+.1f"), ("q1_diff_bpm", t["q1"], "+.1f"), ("q3_diff_bpm", t["q3"], "+.1f"), ("n_rectified", "rectified", "d")], "cond", lang))
+                body.append(table_html(cond.assign(pt=cond["ptype"].map(t["ptype"])), [("conductor", "지휘자" if lang == "ko" else "Conductor", None), ("pt", "양식" if lang == "ko" else "Style", None), ("date", "녹음 기간" if lang == "ko" else "Rec.", None), ("n_movements", t["n"], "d"), ("median_diff_bpm", t["median"], "+.1f"), ("q1_diff_bpm", t["q1"], "+.1f"), ("q3_diff_bpm", t["q3"], "+.1f"), ("n_rectified", "배수 보정 건수" if lang == "ko" else "movements corrected (count)", "d")], "cond", lang))
                 src = "bmetr"
             elif m["table"] == "duration":
                 mv = mvsum.assign(label=mvsum["symphony"].astype(str) + "/" + mvsum["movement"].astype(str) + " " + mvsum["main_character"].astype(object).fillna("") + " MM=" + mvsum["main_mark"].astype(int).astype(str))   # v1 3.02: the beat unit differs by movement and is not in the data
                 _items = [(r.label, r.ratio_no_rep_median, 1) for r in mv.itertuples()]
                 _i, _p = fig_notes.metric_duration(_items, lang, int(mv['n'].max()))
                 body.append(fig_notes.fx(svg_bars(_items, '.2f', xlabel=axis.axis(m, lang), zero_line=False), _i, _p, lang))   # 1.22.3: axis title names the value (was '×')
-                body.append(table_html(mv, [("label", "Movement", None), ("n", t["n"], "d"), ("duration_median_s", "sec (median)", ".0f"), ("ratio_no_rep_median", "no repeats", ".2f"), ("ratio_with_rep_median", "with repeats", ".2f")], "mv", lang))
+                body.append(table_html(mv, [("label", "악장" if lang == "ko" else "Movement", None), ("n", t["n"], "d"), ("duration_median_s", "길이 중앙값(초)" if lang == "ko" else "sec (median)", ".0f"), ("ratio_no_rep_median", "실연 ÷ 이론(도돌이 뺌)" if lang == "ko" else "no repeats", ".2f"), ("ratio_with_rep_median", "실연 ÷ 이론(도돌이 넣음)" if lang == "ko" else "with repeats", ".2f")], "mv", lang))
                 src = "bmetr"
             elif m["table"] == "asap_piece":
                 groups = [(c, asap_piece[asap_piece.composer == c][m["id"]].astype(float).tolist(), COMPOSER_COLOR[c]) for c in ("Bach", "Beethoven")]
@@ -1074,7 +1175,7 @@ def main():
                 cap_en = "One dot per piece" + (" (pieces with two or more performances only)" if two else " (a single-performance piece shows that performance's value)") + ". Mozart (6 pieces, 16 performances) is too small a sample for the chart and appears only in the table below."
                 _i, _p = fig_notes.metric_asap(groups, m, lang, cap_ko if lang == 'ko' else cap_en)
                 body.append(fig_notes.fx(svg_strip(groups, m['fmt'], xlabel=axis.axis(m, lang), med_label=t['median']), _i, _p, lang))
-                body.append(table_html(asap_piece.sort_values([m["id"], "composer", "title"], ascending=[False, True, True], kind="mergesort"), [("composer", t["composer"], None), ("title", "Piece", None), ("n_performances", "perf.", "d"), ("tempo_mean_bpm_median", "tempo (median)", ".0f"), (m["id"], ml["name"], m["fmt"])], "ap", lang))
+                body.append(table_html(asap_piece.sort_values([m["id"], "composer", "title"], ascending=[False, True, True], kind="mergesort"), [("composer", t["composer"], None), ("title", "곡" if lang == "ko" else "Piece", None), ("n_performances", "연주 수" if lang == "ko" else "performances", "d"), ("tempo_mean_bpm_median", "템포(bpm, 연주별 평균의 중앙값)" if lang == "ko" else "tempo, bpm (median of the performances' means)", ".0f"), (m["id"], ml["name"], m["fmt"])], "ap", lang))
                 src = "asap"
             elif m["table"] == "tempo_trend":
                 ko_ = lang == "ko"
@@ -1106,7 +1207,7 @@ def main():
                                             ("sustain_ratio_median", t["median"], ".3f"), ("sustain_ratio_q1", t["q1"], ".3f"), ("sustain_ratio_q3", t["q3"], ".3f"),
                                             ("sustain_ratio_any_median", "반 페달 포함 중앙값" if ko_ else "median, any depth", ".3f")], "pedsum", lang, filt=False))
                 rk = pedal.sort_values(["sustain_ratio", "composer", "title", "performance"], ascending=[False, True, True, True], kind="mergesort")
-                body.append(f"<h2>{t['ranking']}</h2>" + table_html(rk, [("composer", t["composer"], None), ("title", "Piece", None), ("performance", "perf.", None), ("span_s", "sec", ".0f"),
+                body.append(f"<h2>{t['ranking']}</h2>" + table_html(rk, [("composer", t["composer"], None), ("title", "곡" if ko_ else "Piece", None), ("performance", "연주" if ko_ else "performance", None), ("span_s", "길이(초)" if ko_ else "sec", ".0f"),
                                                                          ("sustain_ratio", ml["name"], ".3f"), ("sustain_ratio_any", "반 페달 포함" if ko_ else "any depth", ".3f")], "ped", lang))
                 src = "asap"
             elif m["table"] == "asap_soft":
@@ -1252,7 +1353,7 @@ def main():
                 if m["layer"] == lay:
                     body.append(f"<a class='card layer-{lay}' href='{m['id']}.html'><b>{esc(L(m)['name'])}</b><small>{esc(L(m)['definition'])}</small></a>")
             body.append("</div>")
-        body.insert(1, term_gloss(re.sub(r"</?a\b[^>]*>", "", "".join(body)), lang))  # 1.18.1: the cards are links, keep their text
+        body.append(term_gloss(re.sub(r"</?a\b[^>]*>", "", "".join(body)), lang))  # 1.18.1: the cards are links, keep their text; 1.24.1: after the cards, the list of terms is long
         (base / "metrics" / "index.html").write_text(page(lang, t["nav_metrics"], "".join(body), depth=2, active="metrics"), encoding="utf-8")
 
         # ---------------- composers: ranking of every name + top-50 profiles
@@ -1325,7 +1426,7 @@ def main():
             dr = ny_dec[ny_dec["composer"] == c][["decade", "rank", "share"]].astype({"decade": int, "rank": int})
             dr["decade"] = dr["decade"].astype(str) + ("년대" if lang == "ko" else "s")
             if len(dr):
-                body.append(f"<h2>{t['decade_rank']}</h2>" + table_html(dr, [("decade", "10년" if lang == "ko" else "decade", None), ("rank", t["rank"], "d"), ("share", "share", ".1%")], "dr", lang, filt=False))
+                body.append(f"<h2>{t['decade_rank']}</h2>" + table_html(dr, [("decade", "10년" if lang == "ko" else "decade", None), ("rank", t["rank"], "d"), ("share", "몫" if lang == "ko" else "share", ".1%")], "dr", lang, filt=False))
             ww = ny_w50[ny_w50["composer"] == c]
             body.append(f"<h2>{t['top_works']}</h2>" + table_html(ww, [("work_title", t["work"], None), ("performances", t["perf_u1"], "d"), ("complete_performances", t["perf_u2"], "d"), ("first_season", t["first"], None), ("last_season", t["last"], None), ("rank", t["rank"] + " (all)", "d")], "ww", lang, filt=False))
             body.append(f"<p class='links'><a href='index.html'>← {t['nav_composers']}</a><a href='../metrics/excerpt_share.html'>{esc(next(L(m)['name'] for m in METRICS if m['id']=='excerpt_share'))} →</a></p>")
@@ -1343,7 +1444,7 @@ def main():
             derived = table_licence(sk.split("+")).replace("CC-BY-NC-SA-4.0", "CC BY-NC-SA 4.0").replace("CC-BY-SA-4.0", "CC BY-SA 4.0").replace("CC-BY-NC-4.0", "CC BY-NC 4.0").replace("CC-BY-4.0", "CC BY 4.0")
             src_lic = " + ".join(f"{esc(SOURCES[k]['license'])} ({ {'nyphil': 'NY Phil', 'imslp': 'IMSLP', 'wikidata': 'Wikidata', 'ellis': 'Ellis', 'carnegie': 'Carnegie Hall', 'gewandhaus': 'Gewandhaus', 'seoulphil': 'Seoul Phil', 'krorch': 'Suwon and Bucheon sites, Busan record book', 'damusc': 'DaMuSc', 'ordcc32': 'ORD-CC32'}.get(k, k) })" for k in sk.split("+")) if "+" in sk else esc(SOURCES[sk]["license"])
             rows.append(f"<tr><td><a href='../data/{f}'>{f}</a></td><td>{LAYERS[lay][lang]}</td><td class='num'>{n:,}</td><td>{src_lic}</td><td>{derived}</td></tr>")
-        body.append(f"<div class='wrap'><table><thead><tr><th>File</th><th>{t['layer']}</th><th class='num'>rows</th><th>{'원자료 라이선스' if lang=='ko' else 'Source license'}</th><th>{'이 표의 라이선스' if lang=='ko' else 'This table'}</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
+        body.append(f"<div class='wrap'><table><thead><tr><th>{'파일' if lang=='ko' else 'File'}</th><th>{t['layer']}</th><th class='num'>{'행' if lang=='ko' else 'rows'}</th><th>{'원자료 라이선스' if lang=='ko' else 'Source license'}</th><th>{'이 표의 라이선스' if lang=='ko' else 'This table'}</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
         body.append("<p>" + ("「이 표의 라이선스」는 엮은이가 파생 표에 붙인 조건이다. CC BY-NC-SA 원자료(DCML·Sapp·ASAP)에서 만든 표는 그 조건을 이어받아 CC BY-NC-SA 4.0 으로 둔다. DCML 코랄(CC0)에서 나온 행은 NC-SA 행과 한 파일(score_metrics_by_movement.csv)에 섞여 있어 파일 단위로는 NC-SA 로 표시하지만, 그 361행만 따로 쓰는 데에는 엮은이가 조건을 붙이지 않는다. 뉴욕 필·Wikidata 원자료는 CC0 이고, bmetr 는 MIT(코드나 자료를 복제할 때 저작권·허락 고지를 남기는 조건)다. 이 표들은 원자료를 복제한 것이 아니라 엮은이가 계산하거나 검수해 더한 수치이며(aliases/ 의 작곡가 분류표·Wikidata 매칭표 포함), 그 부분에 CC BY 4.0 을 붙인다. bmetr 에서 온 표를 쓸 때는 원저자(Martín-Castro & Ucar 2020)를 함께 밝혀 주기 바란다. imslp/ 의 표는 IMSLP 작품면(CC BY-SA 4.0)을 가공한 것이라 같은 조건(CC BY-SA 4.0)을 이어받는다 — 다른 표와 라이선스가 다르므로 한 파일로 섞지 말기 바란다. ellis/ 의 표는 퍼블릭 도메인 원본(Ellis 1885·1895)을 엮은이가 옮겨 적은 것으로 CC BY 4.0 이다. 원본 악보·MIDI·음원은 이 저장소에 없다." if lang == "ko" else "'This table' is the license the editor attaches to the derived table. Tables built from CC BY-NC-SA sources (DCML, Sapp, ASAP) carry that condition forward as CC BY-NC-SA 4.0. Rows from the DCML chorales (CC0) sit in the same file as NC-SA rows (score_metrics_by_movement.csv), so the file is marked NC-SA, but the editor attaches no condition to those 361 rows used on their own. The NY Phil and Wikidata sources are CC0; bmetr is MIT (copies of its code or data must keep the copyright and permission notice). These tables are not copies of the sources but numbers the editor computed or reviewed (including the composer classification and Wikidata matching tables under aliases/), and CC BY 4.0 applies to that part. When using tables derived from bmetr, please also credit its authors (Martín-Castro & Ucar 2020). Tables under imslp/ are derived from IMSLP work pages (CC BY-SA 4.0) and carry that license forward; please do not merge them into files with differently licensed tables. Tables under ellis/ are the editor's transcription of a public-domain source (Ellis 1885/1895), CC BY 4.0. No original scores, MIDI or audio are redistributed here.") + "</p>")
         body.append("<p>" + ("orch/ 의 표와 aliases/ 의 악단 대조표(1.5)는 뉴욕 필·카네기홀(CC0), 게반트하우스 자료(Hartmann-Enke, CC BY 4.0), 서울시향 공연 정보(공공누리 제1유형)에서 엮은이가 계산하거나 대조한 것으로 CC BY 4.0 이다. 서울시향에서 온 표(seoulphil_works.csv 등)를 쓸 때는 「출처: 서울특별시(서울 열린데이터광장)」를, 게반트하우스에서 온 표를 쓸 때는 원저자를 함께 밝혀 주기 바란다."
                              if lang == "ko" else
@@ -1407,7 +1508,7 @@ def main():
         body.append("<h2>" + ("교차 검증" if lang == "ko" else "Cross-check") + "</h2>")
         body.append(("바흐 코랄은 두 개의 독립된 인코딩(DCML MuseScore 판, Sapp Humdrum 판)으로 같은 지표를 계산해 대조했다. 음표 수가 2%% 안에서 일치하는 %d곡에서 아홉 지표의 피어슨 상관은 최소 %.2f 였다." % (H["cross_n"], H["cross_min_r"])) if lang == "ko" else
                     ("The Bach chorales were measured from two independent encodings (DCML MuseScore and Sapp Humdrum). On the %d chorales whose note counts agree within 2%%, the nine metrics correlate at r ≥ %.2f." % (H["cross_n"], H["cross_min_r"])))
-        body.append(table_html(cross, [("metric", "metric", None), ("n", t["n"], "d"), ("dcml_median", "DCML", ".3f"), ("kern_median", "Humdrum", ".3f"), ("pearson_r", "r", ".3f"), ("median_abs_diff", "|diff| median", ".4f")], "cross", lang, filt=False))
+        body.append(table_html(cross, [("metric", "지표" if lang == "ko" else "metric", None), ("n", t["n"], "d"), ("dcml_median", "DCML 판 중앙값" if lang == "ko" else "DCML", ".3f"), ("kern_median", "Humdrum 판 중앙값" if lang == "ko" else "Humdrum", ".3f"), ("pearson_r", "피어슨 r" if lang == "ko" else "r", ".3f"), ("median_abs_diff", "차이 절댓값의 중앙값" if lang == "ko" else "|diff| median", ".4f")], "cross", lang, filt=False))
         body.append("<h2>" + ("선행 연구와의 대조" if lang == "ko" else "Comparison with the source paper") + "</h2>")
         body.append(("Martín-Castro & Ucar (2020)는 혼합효과 회귀로 시대연주·시대연주 영향·낭만파 지휘자가 표기보다 각각 6(2)·8(2)·13(2) bpm 느리다고 보고했다. 이 사이트의 단순 중앙값은 %s·%s·%s bpm 으로, 방법이 달라도 같은 그림이다." % (fmt(H["hi"], ".0f"), fmt(H["hii"], ".0f"), fmt(H["rom"], ".1f"))) if lang == "ko" else
                     ("Martín-Castro & Ucar (2020) report, from a mixed-effects regression, that period-instrument (HIP), HIP-influenced and Romantic conductors fall below the marks by 6(2), 8(2) and 13(2) bpm. The plain medians here are %s, %s and %s bpm — the same picture by a simpler route." % (fmt(H["hi"], ".0f"), fmt(H["hii"], ".0f"), fmt(H["rom"], ".1f"))))

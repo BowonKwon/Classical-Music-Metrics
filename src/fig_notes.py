@@ -92,8 +92,8 @@ MEDIAN_TERM = {
     "en": "Median — the middle value when the values are put in order (the mean of the two middle ones for an even count); a few extreme values move it little.",
 }
 QUART_TERM = {
-    "ko": "1사분위·3사분위 — 값을 크기 순으로 늘어놓았을 때 아래에서 4분의 1, 4분의 3 되는 자리의 값. 그 사이에 가운데 절반이 들어 있다.",
-    "en": "First and third quartile — the values a quarter and three quarters of the way up the ordered values; the middle half lies between them.",
+    "ko": "1사분위·3사분위 — 값을 크기 순으로 늘어놓았을 때 아래에서 4분의 1, 4분의 3 되는 자리의 값. 그 사이가 대략 가운데 절반에 해당하는 범위다.",
+    "en": "First and third quartile — the values a quarter and three quarters of the way up the ordered values; they bound roughly the middle half.",
 }
 
 
