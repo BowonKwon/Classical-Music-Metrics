@@ -1,0 +1,52 @@
+list_id,rank,raw_name,votes,percent,composer,surname_only
+L1,1,Wolfgang Amadeus Mozart,,,"Mozart, Wolfgang Amadeus",0
+L1,2,Ludwig van Beethoven,,,"Beethoven, Ludwig van",0
+L1,3,Johann Sebastian Bach,,,"Bach, Johann Sebastian",0
+L1,4,Pyotr Ilyich Tchaikovsky,,,"Tchaikovsky, Pyotr Ilyich",0
+L1,5,Johannes Brahms,,,"Brahms, Johannes",0
+L1,6,Frederic Chopin,,,"Chopin, Frédéric",0
+L1,7,Sergei Rachmaninoff,,,"Rachmaninoff, Sergei",0
+L1,8,Antonin Dvorak,,,"Dvorak, Antonín",0
+L1,9,Antonio Vivaldi,,,"Vivaldi, Antonio",0
+L1,10,George Frideric Handel,,,"Handel, George Frideric",0
+L2,1,Ludwig van Beethoven,,,"Beethoven, Ludwig van",0
+L2,2,Johann Sebastian Bach,,,"Bach, Johann Sebastian",0
+L2,3,Wolfgang Amadeus Mozart,,,"Mozart, Wolfgang Amadeus",0
+L2,4,Pyotr Ilyich Tchaikovsky,,,"Tchaikovsky, Pyotr Ilyich",0
+L2,5,Antonin Dvorak,,,"Dvorak, Antonín",0
+L2,6,Frederic Chopin,,,"Chopin, Frédéric",0
+L2,7,Johannes Brahms,,,"Brahms, Johannes",0
+L2,8,Sergei Rachmaninoff,,,"Rachmaninoff, Sergei",0
+L2,9,Aaron Copland,,,"Copland, Aaron",0
+L2,10,Antonio Vivaldi,,,"Vivaldi, Antonio",0
+L3,1,Gustav Mahler,2622,15.86,"Mahler, Gustav",0
+L3,2,Ludwig Van Beethoven,1687,10.21,"Beethoven, Ludwig van",0
+L3,3,Johannes Brahms,1438,8.7,"Brahms, Johannes",0
+L3,4,J.S. Bach,1018,6.16,"Bach, Johann Sebastian",0
+L3,5,Igor Stravinsky,868,5.25,"Stravinsky, Igor",0
+L3,6,Sergei Rachmaninoff,816,4.94,"Rachmaninoff, Sergei",0
+L3,7,Richard Wagner,776,4.69,"Wagner, Richard",0
+L3,8,Felix Mendelssohn,733,4.43,"Mendelssohn, Felix",0
+L3,9,Giacomo Puccini,724,4.38,"Puccini, Giacomo",0
+L3,10,Franz Schubert,717,4.34,"Schubert, Franz",0
+L4,1,Beethoven,,51,"Beethoven, Ludwig van",1
+L4,2,Mozart,,34,"Mozart, Wolfgang Amadeus",1
+L4,3,Mahler,,31,"Mahler, Gustav",1
+L4,4,Tchaikovsky,,24,"Tchaikovsky, Pyotr Ilyich",1
+L4,5,Brahms,,19,"Brahms, Johannes",1
+L4,6,Bach,,18,"Bach, Johann Sebastian",1
+L4,7,Rachmaninof,,14,"Rachmaninoff, Sergei",1
+L4,8,Shostakovich,,12,"Shostakovich, Dmitri",1
+L4,9,Dvorak,,9,"Dvorak, Antonín",1
+L4,10,Stravinsky,,8,"Stravinsky, Igor",1
+L5,1,Beethoven,,41,"Beethoven, Ludwig van",1
+L5,2,Mozart,,32,"Mozart, Wolfgang Amadeus",1
+L5,3,Tchaikovsky,,25,"Tchaikovsky, Pyotr Ilyich",1
+L5,4,Bach,,24,"Bach, Johann Sebastian",1
+L5,5,Mahler,,16,"Mahler, Gustav",1
+L5,6,Brahms,,14,"Brahms, Johannes",1
+L5,7.5,Rachmaninof,,13,"Rachmaninoff, Sergei",1
+L5,7.5,Chopin,,13,"Chopin, Frédéric",1
+L5,9,Shostakovich,,12,"Shostakovich, Dmitri",1
+L5,10.5,Dvorak,,11,"Dvorak, Antonín",1
+L5,10.5,Vivaldi,,11,"Vivaldi, Antonio",1

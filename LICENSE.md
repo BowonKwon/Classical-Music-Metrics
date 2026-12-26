@@ -13,6 +13,8 @@ This repository holds three kinds of material, each under its own terms. To the 
 
    The Data page of the site lists, for every resource, its source license and the license of the table; `docs/data/datapackage.json` (paths relative to `docs/data/`) lists each resource's main sources with their licenses. The row-level sources of `scales.csv` are in its `source` column, and the Korean orchestra tables share one combined source entry; the orchestras and pages read for them are described under `krorch` in `src/registry.py`. Keep the source attribution given in these places when reusing a table.
 
+`data/rankings/` (1.25) is not among those resources. Its tables hold places copied from ranked lists of composers published by others (to place 30 of each list at most, and the places of the 25 composers of the chart in every list), and the first ten places of five columns from four surveys of listeners and concert-goers (all named on the Ranking lists page of the site, with links), next to counts made by the editor; the licenses above are not applied to that folder, and the copied places remain with their publishers.
+
 Original scores, MIDI files and audio are not included. Figures and quotations from the source papers remain the property of their authors.
 
 ---

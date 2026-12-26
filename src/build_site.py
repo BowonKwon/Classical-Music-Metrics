@@ -26,8 +26,8 @@ from registry import LAYERS, METRICS, SOURCES
 
 ROOT = Path(__file__).resolve().parent.parent  # repository root; default paths do not depend on the working directory
 
-VERSION = "1.24.1"
-BUILD_DATE = "2026-12-20"
+VERSION = "1.25"
+BUILD_DATE = "2026-12-26"
 REPO = "https://github.com/BowonKwon/Classical-Music-Metrics"
 CHANGELOG = [
     ("1.0", "2026-10-31", "바흐·베토벤 악보 14지표, 연주 6지표, 뉴욕 필 레퍼토리 4지표.", "Bach and Beethoven: 14 score metrics, 6 performance metrics, 4 NY Phil repertoire metrics."),
@@ -105,8 +105,10 @@ CHANGELOG = [
      "New page: Carnegie Hall. The hall's public performance records (CC0, 1891-2026, 64,855 events) are used to count, decade by decade, what was put on at one concert hall: the kinds of event, concentration on a few composers (the top-ten share at equal numbers of works), the share of composers alive at the time, the age of the works, and a comparison with the New York Philharmonic performance history (a table). Judging by record numbers, old events were added to the record later, so changes in the number of events per decade are not read as changes on the stage. The 25 aggregate tables and a list of SHA-256 hashes of the 83 downloaded files are on the data page; the raw records are not republished. With one more menu entry, the width from which the header stays on screen was measured again (1,460px in Korean, 1,980px in English). No value or text on any other page changed."),
     ("1.24", "2026-12-19", "「카네기홀」 면에 6절 「홀별로, 그리고 누가 연 공연인가」를 더했다. 2026년 12월 19일에 따로 받은 홀 · 장르 · 주최의 이름과 출연 악단 기록(모두 CC0)을 썼다. 공연 기록은 11월 19일 판 그대로다. 6절은 본홀 · 리사이틀홀 · 잰클홀의 연대별 공연 수와 뒤늦게 등록된 몫, 공연 종류, 작곡가 쏠림, 곡의 나이를 나란히 두고, 1961년 이후 고전음악 공연을 카네기홀 주최와 그 밖 주최로 나누어 작곡가 쏠림을 견준다. 뒤늦게 등록된 몫이 홀마다 크게 달라 홀 사이에는 추세 판정을 하지 않는다. 5절은 뉴욕 필 공연을 가려내는 단서에 출연 악단 기록을 더해 셋으로 했다. 뉴욕 필 공연이 5,028건에서 5,083건으로, 뉴욕 필 기록과 날짜가 겹치는 몫이 98.0%에서 98.8%로 바뀌었고, 코사인 값은 소수 셋째 자리에서 움직였으나 「참고값보다 낮은가」의 답과 값을 싣는 연대는 그대로다. 1.23 의 두 단서 값은 데이터 면에 참고로 남겼다. 장르 칸의 번호가 이름으로 확인되어(33번 = opera) 「확인 전」 표시를 걷었고, 고전음악 공연의 범위는 바뀌지 않았다. 2~4절의 값은 바뀌지 않았다. 자료와 한계 절은 7절, 방법 절은 8절이 되었다. 집계 표 9개를 더해 34개가 되었고, 받은 원자료 파일 목록은 89개가 되었다. 다른 면의 값과 글은 바뀌지 않았다.",
      "Carnegie Hall page: new section 6, By room, and by presenter. It uses the names of rooms, genres and presenters and the orchestra records (all CC0) looked up separately on December 19, 2026; the event records are those of November 19. Section 6 sets side by side, for the main hall, the recital hall and Zankel Hall, the events per decade and the share registered late, the kinds of event, concentration on a few composers and the age of the works, and compares concentration at classical events from 1961 on between the hall's own presentations and other presenters. The share of events registered late differs widely between rooms, so no trend is judged between them. Section 5 now picks out the New York Philharmonic's events by three clues, the orchestra record added. The Philharmonic events went from 5,028 to 5,083 and the share of dates shared with the Philharmonic's archive from 98.0% to 98.8%; the cosines moved in the third decimal place, while the answers to \"below the reference?\" and the decades shown stayed the same. The two-clue values of 1.23 are kept on the data page for reference. The genre numbers are now confirmed by name (33 = opera), so the \"not yet confirmed\" notes are gone; the range of classical events did not change. Sections 2 to 4 did not change. The data and limits section is now section 7, the method section 8. Nine aggregate tables were added, 34 in all, and the list of downloaded files now has 89 entries. No value or text on any other page changed."),
-    ("1.24.1", BUILD_DATE, "낱말 풀이를 넓혔다. 근음 · 전위 · 감7화음 · 종지(정격 · 반종지 · 변격 · 위종지) · 국소 조 · 이명동음 · 반음계와 온음계 · 셈여림 · 음가 · 4분음표 · 코다 · 통주저음, 그리고 표준편차 · 변동계수 · 순위 상관 · 피어슨 상관 · 백분위 · 로그 값을 그 말을 쓰는 면에서 풀었다. 지표 면과 작곡가 면에만 있던 낱말 풀이를 주제 면(화성 · 지도 · 낭만 · 소나타 · 읽기 · 카네기홀 등)에도 붙였다. 로마 숫자 화음 이름(으뜸화음 · 버금딸림화음 · 딸림화음), 자리바꿈의 첫째 · 둘째 · 셋째, 중앙값 · 사분위 풀이도 그 말을 쓰는 주제 면에 붙였다. 면이 이미 제 말로 풀어 둔 낱말은 대부분 거듭 풀지 않는다(첫 면에는 풀이를 두지 않고, 방법 면은 풀이를 맨 끝에 둔다). 한국어 면에 영어로 남아 있던 표 머리(작곡가 면의 「share」, 연주 지표 면의 Piece · perf. · tempo (median) · Conductor · Style · Rec. · rectified · Movement 등, 방법 면의 대조 표, 데이터 면의 File · rows)를 한국어로 바꾸고, 지휘자 표의 양식 칸을 다른 표와 같은 이름(낭만파 · 시대연주 영향 · 시대연주, 영어판은 HIP-influenced · HIP)으로 적었다. 완전 정격 종지 정의에 PAC 의 원말과, 주석 기준대로 베이스와 위 성부가 모두 으뜸음으로 끝난다는 조건을 적었다. 반음계 비율 정의의 「임시표가 붙는 음」을 「대개 임시표로 표시되는 음」으로 고쳤다(같은 마디에서 앞의 임시표가 계속 유효하면 다시 적지 않아도 된다). 「지역 조」와 「국소 조」로 갈려 있던 local key 의 이름을 「국소 조」로 맞췄다. 그림과 표의 값은 그대로다.",
+    ("1.24.1", "2026-12-20", "낱말 풀이를 넓혔다. 근음 · 전위 · 감7화음 · 종지(정격 · 반종지 · 변격 · 위종지) · 국소 조 · 이명동음 · 반음계와 온음계 · 셈여림 · 음가 · 4분음표 · 코다 · 통주저음, 그리고 표준편차 · 변동계수 · 순위 상관 · 피어슨 상관 · 백분위 · 로그 값을 그 말을 쓰는 면에서 풀었다. 지표 면과 작곡가 면에만 있던 낱말 풀이를 주제 면(화성 · 지도 · 낭만 · 소나타 · 읽기 · 카네기홀 등)에도 붙였다. 로마 숫자 화음 이름(으뜸화음 · 버금딸림화음 · 딸림화음), 자리바꿈의 첫째 · 둘째 · 셋째, 중앙값 · 사분위 풀이도 그 말을 쓰는 주제 면에 붙였다. 면이 이미 제 말로 풀어 둔 낱말은 대부분 거듭 풀지 않는다(첫 면에는 풀이를 두지 않고, 방법 면은 풀이를 맨 끝에 둔다). 한국어 면에 영어로 남아 있던 표 머리(작곡가 면의 「share」, 연주 지표 면의 Piece · perf. · tempo (median) · Conductor · Style · Rec. · rectified · Movement 등, 방법 면의 대조 표, 데이터 면의 File · rows)를 한국어로 바꾸고, 지휘자 표의 양식 칸을 다른 표와 같은 이름(낭만파 · 시대연주 영향 · 시대연주, 영어판은 HIP-influenced · HIP)으로 적었다. 완전 정격 종지 정의에 PAC 의 원말과, 주석 기준대로 베이스와 위 성부가 모두 으뜸음으로 끝난다는 조건을 적었다. 반음계 비율 정의의 「임시표가 붙는 음」을 「대개 임시표로 표시되는 음」으로 고쳤다(같은 마디에서 앞의 임시표가 계속 유효하면 다시 적지 않아도 된다). 「지역 조」와 「국소 조」로 갈려 있던 local key 의 이름을 「국소 조」로 맞췄다. 그림과 표의 값은 그대로다.",
      "More terms explained: root, inversion, diminished seventh, cadence (authentic, half, plagal, deceptive), local key, enharmonic, chromatic and diatonic, dynamics, note value, quarter note, coda and basso continuo, and standard deviation, coefficient of variation, rank and Pearson correlation, percentile and logarithm, on the pages that use them. The term notes that metric and composer pages had now also appear on the topic pages (Harmony, Map, Romantic, Sonatas, Reading, Carnegie Hall and others); Roman-numeral chord names (tonic, subdominant, dominant), the three inversions, median and quartiles are also explained on the topic pages that use them; a term the page already explains in its own words is mostly not explained again (the home page carries no term notes, and the method page has them at the end). In the conductor table of the coda-tempo page the style column now uses the same names as the other tables (HIP-influenced, HIP), the PAC definition spells out the abbreviation and, as the annotation standard does, requires both bass and top voice to end on the tonic; and the chromatic-ratio definition now says such notes are usually marked with an accidental (within a bar an earlier accidental may stay in force without being written again). The Korean pages' table headers left in English were translated. No value in any chart or table changed."),
+    ("1.25", BUILD_DATE, "「누가 어떤 작곡가를 골랐나」 면을 신설했다. 작곡가의 순위를 매긴 목록 아홉 개를 만든 방식(작곡가들의 투표, 한두 사람의 판단, 참고 자료로 한 계산, 공연 기록에서 센 수)와 함께 나란히 놓고, 하나의 순위로 합치지 않는다. 어느 목록에서든 10위 안에 든 작곡가가 목록마다 몇 위인지를 한 그림과 표에 두고, 같은 종류의 목록끼리 상위 열 명이 얼마나 겹치고 순서가 얼마나 뒤집히는지를 센다. 청취자의 작품 투표(영국 Classic FM, KBS 클래식 FM)는 1위 곡의 작곡가와 순위표에 가장 많이 오른 작곡가를 짝지어 보인다. 청취자와 관객에게 작곡가를 직접 물은 조사 넷(다섯 칸)은 아홉 목록과 따로 한 표에 두었다. 남이 만든 목록은 30위까지만 옮겼다.",
+     "New page: Who picked which composers. Nine lists that rank composers are set side by side with how each was made (a vote among composers, the judgment of one or two people, a computation from reference works, a count from performance records) and are not blended into one ranking. A chart and a table show where every composer in the first ten of any list stands in each list, and lists of one kind are compared by how far their first ten names overlap and how often the order is reversed. Listeners' votes for works (Classic FM in Britain, KBS Classic FM in Korea) are shown as the composer of the top piece next to the composer with most entries. Five columns from four surveys that asked listeners and concert-goers to name composers are set in a table of their own, apart from the nine lists. Other people's lists are copied to place 30 at most."),
 ]
 
 # categorical palette (validated reference palette, slots 1-3), light/dark
@@ -156,7 +158,7 @@ def slug(name: str) -> str:
 T = {
     "ko": dict(
         site="서양 고전 음악 메트릭스", tagline="악보와 연주를 숫자로 읽는다 — 바흐·베토벤·모차르트와 뉴욕 필 180년",
-        nav_home="홈", nav_metrics="지표", nav_composers="작곡가", nav_history="작품·역사", nav_orch="악단 비교", nav_carnegie="카네기홀", nav_harmony="화성의 역사", nav_scales="음계와 조율", nav_sonatas="건반 소나타", nav_romantic="낭만기 소품", nav_map="곡 지도", nav_genres="작곡가와 장르", nav_profiles="음 분포·화음 진행", nav_reading="읽기용 판", nav_data="데이터", nav_method="방법·출처", lang_other="English",
+        nav_home="홈", nav_metrics="지표", nav_composers="작곡가", nav_history="작품·역사", nav_orch="악단 비교", nav_carnegie="카네기홀", nav_rankings="순위 목록", nav_harmony="화성의 역사", nav_scales="음계와 조율", nav_sonatas="건반 소나타", nav_romantic="낭만기 소품", nav_map="곡 지도", nav_genres="작곡가와 장르", nav_profiles="음 분포·화음 진행", nav_reading="읽기용 판", nav_data="데이터", nav_method="방법·출처", lang_other="English",
         season="시즌", all_concerts="전체", subscription="정기공연만", v10="1.0 단위", coverage="생몰년 확인", lower="하한", upper="상한",
         perf_u1="작품 연주", perf_u2="전곡 연주", excerpt="발췌 비율", first="첫 시즌", last="마지막 시즌", n_seasons="연주된 시즌 수", born="출생", died="사망",
         rank="순위", category="구분", peak="최고 점유 시즌", top_works="많이 연주된 작품", decade_rank="10년 단위 순위", programs="프로그램",
@@ -172,7 +174,7 @@ T = {
     ),
     "en": dict(
         site="Classical Music Metrics", tagline="Reading scores and performances as numbers — Bach, Beethoven, Mozart and 180 years of the New York Philharmonic",
-        nav_home="Home", nav_metrics="Metrics", nav_composers="Composers", nav_history="Works & history", nav_orch="Orchestras", nav_carnegie="Carnegie Hall", nav_harmony="Harmony", nav_scales="Scales", nav_sonatas="Keyboard sonatas", nav_romantic="Romantic pieces", nav_map="Piece map", nav_genres="Composers & genres", nav_profiles="Pitch classes & progressions", nav_reading="Reading edition", nav_data="Data", nav_method="Method & sources", lang_other="한국어",
+        nav_home="Home", nav_metrics="Metrics", nav_composers="Composers", nav_history="Works & history", nav_orch="Orchestras", nav_carnegie="Carnegie Hall", nav_rankings="Ranking lists", nav_harmony="Harmony", nav_scales="Scales", nav_sonatas="Keyboard sonatas", nav_romantic="Romantic pieces", nav_map="Piece map", nav_genres="Composers & genres", nav_profiles="Pitch classes & progressions", nav_reading="Reading edition", nav_data="Data", nav_method="Method & sources", lang_other="한국어",
         season="Season", all_concerts="all", subscription="subscription only", v10="1.0 unit", coverage="dated", lower="lower", upper="upper",
         perf_u1="work perf.", perf_u2="complete perf.", excerpt="excerpt share", first="first season", last="last season", n_seasons="seasons played", born="born", died="died",
         rank="rank", category="type", peak="peak season", top_works="Most performed works", decade_rank="Rank by decade", programs="programs",
@@ -535,9 +537,9 @@ def wrap_wide_svgs(body: str) -> str:
 
 
 # 1.19: from which width the header stays on screen. The rule is the narrowest width at which the header is two lines
-# or fewer. With sixteen menu entries that is 1,436px in Korean (site_nav.STICKY_FROM = 1460) and 1,955px in English,
+# or fewer. With seventeen menu entries (1.25) that is 1,512px in Korean (site_nav.STICKY_FROM = 1536) and 2,056px in English,
 # whose entries are longer (with fifteen entries: about 1,380px and 1,880px). Measure again when the menu changes.
-NAV_FROM_EN = 1980
+NAV_FROM_EN = 2080
 
 
 def nav_assets(lang: str) -> tuple[str, str]:
@@ -577,6 +579,7 @@ def page(lang: str, title: str, body: str, depth: int = 1, desc: str = "", activ
            ("genres", f"{root}{lang}/genres.html", t["nav_genres"]),
            ("orchestras", f"{root}{lang}/orchestras.html", t["nav_orch"]),
            ("carnegie", f"{root}{lang}/carnegie.html", t["nav_carnegie"]),
+           ("rankings", f"{root}{lang}/rankings.html", t["nav_rankings"]),   # 1.25
            ("scales", f"{root}{lang}/scales.html", t["nav_scales"]),
            ("harmony", f"{root}{lang}/harmony.html", t["nav_harmony"]),
            ("sonatas", f"{root}{lang}/sonatas.html", t["nav_sonatas"]),
@@ -1016,6 +1019,7 @@ def main():
     for f in orchestra_pages.ORCH_ALIAS_FILES:
         DATA_FILES[f"aliases/{f}"] = (ORCH_SRC[f], "E")
     import carnegie_venue_pages   # the Carnegie Hall page: tables under data/derived/carnegie/
+    import rankings_pages   # 1.25: read from data/derived/rankings/; not in DATA_FILES, since part of it is copied from other publishers' lists
     for f in carnegie_venue_pages.FILES:
         DATA_FILES[f"carnegie/{f}"] = (carnegie_venue_pages.SRC[f], "F")
     for f in carnegie_venue_pages.ALIAS_FILES:
@@ -1626,6 +1630,7 @@ def main():
         history_pages.build(lang, base / "history.html", page)
         orchestra_pages.build(lang, base / "orchestras.html", page)
         carnegie_venue_pages.build(lang, base / "carnegie.html", page)
+        rankings_pages.build(lang, base / "rankings.html", page)   # 1.25: ranking lists side by side (tables under data/derived/rankings/)
         harmony_pages.build(lang, base / "harmony.html", page)
         scales_pages.build(lang, base / "scales.html", page)
         sonata_pages.build(lang, base / "sonatas.html", page, svg_strip, legend, table_html, takeaways.stat_spec)

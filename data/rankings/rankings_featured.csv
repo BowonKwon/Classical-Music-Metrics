@@ -1,0 +1,226 @@
+composer,list_id,rank,status
+"Bach, Johann Sebastian",C1,1,ranked
+"Bach, Johann Sebastian",C2,1,ranked
+"Bach, Johann Sebastian",E1,3,ranked
+"Bach, Johann Sebastian",E2,1,ranked
+"Bach, Johann Sebastian",E3,1,ranked
+"Bach, Johann Sebastian",R1,1,ranked
+"Bach, Johann Sebastian",P1,7,ranked
+"Bach, Johann Sebastian",P2,4,ranked
+"Bach, Johann Sebastian",P3,46,ranked
+"Bartok [Bartók], Béla",C1,,below_published
+"Bartok [Bartók], Béla",C2,15,ranked
+"Bartok [Bartók], Béla",E1,23,ranked
+"Bartok [Bartók], Béla",E2,24,ranked
+"Bartok [Bartók], Béla",E3,10,ranked
+"Bartok [Bartók], Béla",R1,25,ranked
+"Bartok [Bartók], Béla",P1,31,ranked
+"Bartok [Bartók], Béla",P2,25,ranked
+"Bartok [Bartók], Béla",P3,34,ranked
+"Beethoven, Ludwig van",C1,3,ranked
+"Beethoven, Ludwig van",C2,2,ranked
+"Beethoven, Ludwig van",E1,1,ranked
+"Beethoven, Ludwig van",E2,3,ranked
+"Beethoven, Ludwig van",E3,2,ranked
+"Beethoven, Ludwig van",R1,3,ranked
+"Beethoven, Ludwig van",P1,1,ranked
+"Beethoven, Ludwig van",P2,2,ranked
+"Beethoven, Ludwig van",P3,1,ranked
+"Brahms, Johannes",C1,,below_published
+"Brahms, Johannes",C2,9,ranked
+"Brahms, Johannes",E1,6,ranked
+"Brahms, Johannes",E2,5,ranked
+"Brahms, Johannes",E3,7,ranked
+"Brahms, Johannes",R1,5,ranked
+"Brahms, Johannes",P1,5,ranked
+"Brahms, Johannes",P2,3,ranked
+"Brahms, Johannes",P3,4,ranked
+"Chopin, Frédéric",C1,,below_published
+"Chopin, Frédéric",C2,22,ranked
+"Chopin, Frédéric",E1,12,ranked
+"Chopin, Frédéric",E2,10,ranked
+"Chopin, Frédéric",E3,,not_in_list
+"Chopin, Frédéric",R1,10,ranked
+"Chopin, Frédéric",P1,35,ranked
+"Chopin, Frédéric",P2,1,ranked
+"Chopin, Frédéric",P3,43,ranked
+"Debussy, Claude",C1,5,ranked
+"Debussy, Claude",C2,5,ranked
+"Debussy, Claude",E1,14,ranked
+"Debussy, Claude",E2,14,ranked
+"Debussy, Claude",E3,5,ranked
+"Debussy, Claude",R1,14,ranked
+"Debussy, Claude",P1,14,ranked
+"Debussy, Claude",P2,8,ranked
+"Debussy, Claude",P3,25,ranked
+"Dvorak, Antonín",C1,,below_published
+"Dvorak, Antonín",C2,11,ranked
+"Dvorak, Antonín",E1,16,ranked
+"Dvorak, Antonín",E2,18,ranked
+"Dvorak, Antonín",E3,,not_in_list
+"Dvorak, Antonín",R1,21,ranked
+"Dvorak, Antonín",P1,8,ranked
+"Dvorak, Antonín",P2,20,ranked
+"Dvorak, Antonín",P3,12,ranked
+"Handel, George Frideric",C1,,below_published
+"Handel, George Frideric",C2,20,ranked
+"Handel, George Frideric",E1,9,ranked
+"Handel, George Frideric",E2,6,ranked
+"Handel, George Frideric",E3,,not_in_list
+"Handel, George Frideric",R1,8,ranked
+"Handel, George Frideric",P1,28,ranked
+"Handel, George Frideric",P2,12,ranked
+"Handel, George Frideric",P3,156,ranked
+"Haydn, Franz Joseph",C1,,below_published
+"Haydn, Franz Joseph",C2,17,ranked
+"Haydn, Franz Joseph",E1,5,ranked
+"Haydn, Franz Joseph",E2,8,ranked
+"Haydn, Franz Joseph",E3,,not_in_list
+"Haydn, Franz Joseph",R1,9,ranked
+"Haydn, Franz Joseph",P1,16,ranked
+"Haydn, Franz Joseph",P2,17,ranked
+"Haydn, Franz Joseph",P3,19,ranked
+"Ligeti, György [Gyorgy]",C1,6,ranked
+"Ligeti, György [Gyorgy]",C2,,not_in_list
+"Ligeti, György [Gyorgy]",E1,,not_in_list
+"Ligeti, György [Gyorgy]",E2,115,ranked
+"Ligeti, György [Gyorgy]",E3,,not_in_list
+"Ligeti, György [Gyorgy]",R1,95,ranked
+"Ligeti, György [Gyorgy]",P1,94,ranked
+"Ligeti, György [Gyorgy]",P2,130.5,ranked
+"Ligeti, György [Gyorgy]",P3,72.5,ranked
+"Liszt, Franz",C1,,below_published
+"Liszt, Franz",C2,,not_in_list
+"Liszt, Franz",E1,15,ranked
+"Liszt, Franz",E2,13,ranked
+"Liszt, Franz",E3,,not_in_list
+"Liszt, Franz",R1,12,ranked
+"Liszt, Franz",P1,18,ranked
+"Liszt, Franz",P2,10,ranked
+"Liszt, Franz",P3,21,ranked
+"Mahler, Gustav",C1,7,ranked
+"Mahler, Gustav",C2,6,ranked
+"Mahler, Gustav",E1,18,ranked
+"Mahler, Gustav",E2,19,ranked
+"Mahler, Gustav",E3,,not_in_list
+"Mahler, Gustav",R1,19,ranked
+"Mahler, Gustav",P1,21,ranked
+"Mahler, Gustav",P2,27,ranked
+"Mahler, Gustav",P3,6,ranked
+"Mendelssohn, Felix",C1,,below_published
+"Mendelssohn, Felix",C2,,not_in_list
+"Mendelssohn, Felix",E1,13,ranked
+"Mendelssohn, Felix",E2,16,ranked
+"Mendelssohn, Felix",E3,,not_in_list
+"Mendelssohn, Felix",R1,17,ranked
+"Mendelssohn, Felix",P1,9,ranked
+"Mendelssohn, Felix",P2,16,ranked
+"Mendelssohn, Felix",P3,9,ranked
+"Monteverdi, Claudio",C1,10,ranked
+"Monteverdi, Claudio",C2,,not_in_list
+"Monteverdi, Claudio",E1,27,ranked
+"Monteverdi, Claudio",E2,44,ranked
+"Monteverdi, Claudio",E3,,not_in_list
+"Monteverdi, Claudio",R1,53,ranked
+"Monteverdi, Claudio",P1,165,ranked
+"Monteverdi, Claudio",P2,101,ranked
+"Monteverdi, Claudio",P3,,not_in_list
+"Mozart, Wolfgang Amadeus",C1,4,ranked
+"Mozart, Wolfgang Amadeus",C2,3,ranked
+"Mozart, Wolfgang Amadeus",E1,2,ranked
+"Mozart, Wolfgang Amadeus",E2,2,ranked
+"Mozart, Wolfgang Amadeus",E3,3,ranked
+"Mozart, Wolfgang Amadeus",R1,2,ranked
+"Mozart, Wolfgang Amadeus",P1,3,ranked
+"Mozart, Wolfgang Amadeus",P2,5,ranked
+"Mozart, Wolfgang Amadeus",P3,3,ranked
+"Ravel, Maurice",C1,9,ranked
+"Ravel, Maurice",C2,12,ranked
+"Ravel, Maurice",E1,29,ranked
+"Ravel, Maurice",E2,22,ranked
+"Ravel, Maurice",E3,,not_in_list
+"Ravel, Maurice",R1,20,ranked
+"Ravel, Maurice",P1,10,ranked
+"Ravel, Maurice",P2,15,ranked
+"Ravel, Maurice",P3,13,ranked
+"Schubert, Franz",C1,,below_published
+"Schubert, Franz",C2,7,ranked
+"Schubert, Franz",E1,7,ranked
+"Schubert, Franz",E2,4,ranked
+"Schubert, Franz",E3,4,ranked
+"Schubert, Franz",R1,4,ranked
+"Schubert, Franz",P1,11,ranked
+"Schubert, Franz",P2,6,ranked
+"Schubert, Franz",P3,22,ranked
+"Schumann, Robert",C1,,below_published
+"Schumann, Robert",C2,13,ranked
+"Schumann, Robert",E1,11,ranked
+"Schumann, Robert",E2,12,ranked
+"Schumann, Robert",E3,,not_in_list
+"Schumann, Robert",R1,13,ranked
+"Schumann, Robert",P1,15,ranked
+"Schumann, Robert",P2,7,ranked
+"Schumann, Robert",P3,14,ranked
+"Sibelius, Jean",C1,,below_published
+"Sibelius, Jean",C2,14,ranked
+"Sibelius, Jean",E1,28,ranked
+"Sibelius, Jean",E2,29,ranked
+"Sibelius, Jean",E3,,not_in_list
+"Sibelius, Jean",R1,36,ranked
+"Sibelius, Jean",P1,20,ranked
+"Sibelius, Jean",P2,36,ranked
+"Sibelius, Jean",P3,7,ranked
+"Strauss, Johann, II",C1,,below_published
+"Strauss, Johann, II",C2,,not_in_list
+"Strauss, Johann, II",E1,68,ranked
+"Strauss, Johann, II",E2,49,ranked
+"Strauss, Johann, II",E3,,not_in_list
+"Strauss, Johann, II",R1,48,ranked
+"Strauss, Johann, II",P1,22,ranked
+"Strauss, Johann, II",P2,51,ranked
+"Strauss, Johann, II",P3,8,ranked
+"Strauss, Richard",C1,,below_published
+"Strauss, Richard",C2,28,ranked
+"Strauss, Richard",E1,20,ranked
+"Strauss, Richard",E2,17,ranked
+"Strauss, Richard",E3,,not_in_list
+"Strauss, Richard",R1,18,ranked
+"Strauss, Richard",P1,6,ranked
+"Strauss, Richard",P2,14,ranked
+"Strauss, Richard",P3,5,ranked
+"Stravinsky, Igor",C1,2,ranked
+"Stravinsky, Igor",C2,4,ranked
+"Stravinsky, Igor",E1,10,ranked
+"Stravinsky, Igor",E2,15,ranked
+"Stravinsky, Igor",E3,6,ranked
+"Stravinsky, Igor",R1,16,ranked
+"Stravinsky, Igor",P1,12,ranked
+"Stravinsky, Igor",P2,22,ranked
+"Stravinsky, Igor",P3,17,ranked
+"Tchaikovsky, Pyotr Ilyich",C1,,below_published
+"Tchaikovsky, Pyotr Ilyich",C2,10,ranked
+"Tchaikovsky, Pyotr Ilyich",E1,8,ranked
+"Tchaikovsky, Pyotr Ilyich",E2,11,ranked
+"Tchaikovsky, Pyotr Ilyich",E3,,not_in_list
+"Tchaikovsky, Pyotr Ilyich",R1,11,ranked
+"Tchaikovsky, Pyotr Ilyich",P1,4,ranked
+"Tchaikovsky, Pyotr Ilyich",P2,11,ranked
+"Tchaikovsky, Pyotr Ilyich",P3,2,ranked
+"Verdi, Giuseppe",C1,,below_published
+"Verdi, Giuseppe",C2,19,ranked
+"Verdi, Giuseppe",E1,17,ranked
+"Verdi, Giuseppe",E2,9,ranked
+"Verdi, Giuseppe",E3,8,ranked
+"Verdi, Giuseppe",R1,7,ranked
+"Verdi, Giuseppe",P1,33,ranked
+"Verdi, Giuseppe",P2,19,ranked
+"Verdi, Giuseppe",P3,33,ranked
+"Wagner, Richard",C1,8,ranked
+"Wagner, Richard",C2,8,ranked
+"Wagner, Richard",E1,4,ranked
+"Wagner, Richard",E2,7,ranked
+"Wagner, Richard",E3,9,ranked
+"Wagner, Richard",R1,6,ranked
+"Wagner, Richard",P1,2,ranked
+"Wagner, Richard",P2,9,ranked
+"Wagner, Richard",P3,10,ranked

@@ -1,0 +1,144 @@
+{
+ "n_lists": 9,
+ "n_featured": 25,
+ "feature_k": 10,
+ "list_len": {
+  "C1": 10,
+  "C2": 31,
+  "E1": 100,
+  "E2": 222,
+  "E3": 10,
+  "R1": 500,
+  "P1": 3126,
+  "P2": 16648,
+  "P3": 184
+ },
+ "shown": {
+  "C1": 10,
+  "C2": 30,
+  "E1": 30,
+  "E2": 30,
+  "E3": 10,
+  "R1": 30,
+  "P1": 30,
+  "P2": 30,
+  "P3": 30
+ },
+ "c1_in_p1_top10": 5,
+ "c1_in_p1_top10_names": [
+  "Bach, Johann Sebastian",
+  "Beethoven, Ludwig van",
+  "Mozart, Wolfgang Amadeus",
+  "Ravel, Maurice",
+  "Wagner, Richard"
+ ],
+ "in_every_top10": [
+  "Beethoven, Ludwig van",
+  "Mozart, Wolfgang Amadeus",
+  "Wagner, Richard"
+ ],
+ "in_every_top10_but_c": [
+  "Beethoven, Ludwig van",
+  "Brahms, Johannes",
+  "Mozart, Wolfgang Amadeus",
+  "Wagner, Richard"
+ ],
+ "perf_top10_all_three": [
+  "Beethoven, Ludwig van",
+  "Brahms, Johannes",
+  "Mozart, Wolfgang Amadeus",
+  "Wagner, Richard"
+ ],
+ "listeners": {
+  "lists": [
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L5"
+  ],
+  "in_every_top10": [
+   "Bach, Johann Sebastian",
+   "Beethoven, Ludwig van",
+   "Brahms, Johannes",
+   "Rachmaninoff, Sergei"
+  ],
+  "nine_lists": {
+   "Bach, Johann Sebastian": {
+    "best_rank": 1.0,
+    "best_list": "C1",
+    "ranks": {
+     "C1": 1.0,
+     "C2": 1.0,
+     "E1": 3.0,
+     "E2": 1.0,
+     "E3": 1.0,
+     "R1": 1.0,
+     "P1": 7.0,
+     "P2": 4.0,
+     "P3": 46.0
+    },
+    "in_a_top10": true
+   },
+   "Beethoven, Ludwig van": {
+    "best_rank": 1.0,
+    "best_list": "E1",
+    "ranks": {
+     "C1": 3.0,
+     "C2": 2.0,
+     "E1": 1.0,
+     "E2": 3.0,
+     "E3": 2.0,
+     "R1": 3.0,
+     "P1": 1.0,
+     "P2": 2.0,
+     "P3": 1.0
+    },
+    "in_a_top10": true
+   },
+   "Brahms, Johannes": {
+    "best_rank": 3.0,
+    "best_list": "P2",
+    "ranks": {
+     "C2": 9.0,
+     "E1": 6.0,
+     "E2": 5.0,
+     "E3": 7.0,
+     "R1": 5.0,
+     "P1": 5.0,
+     "P2": 3.0,
+     "P3": 4.0
+    },
+    "in_a_top10": true
+   },
+   "Rachmaninoff, Sergei": {
+    "best_rank": 11.0,
+    "best_list": "P3",
+    "ranks": {
+     "C2": 18.0,
+     "E1": 36.0,
+     "E2": 23.0,
+     "R1": 24.0,
+     "P1": 27.0,
+     "P2": 13.0,
+     "P3": 11.0
+    },
+    "in_a_top10": false
+   }
+  }
+ },
+ "kbs": {
+  "2015": {
+   "lines": 365,
+   "last_rank": 254,
+   "first": "라흐마니노프 피아노 협주곡 2번",
+   "composers": 69
+  },
+  "2021": {
+   "lines": 103,
+   "last_rank": 102,
+   "first": "베토벤 피아노 협주곡 5번 ‘황제’",
+   "composers": 32
+  }
+ }
+}
