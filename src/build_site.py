@@ -26,8 +26,8 @@ from registry import LAYERS, METRICS, SOURCES
 
 ROOT = Path(__file__).resolve().parent.parent  # repository root; default paths do not depend on the working directory
 
-VERSION = "1.25.1"
-BUILD_DATE = "2026-12-26"
+VERSION = "1.25.2"
+BUILD_DATE = "2026-12-27"
 REPO = "https://github.com/BowonKwon/Classical-Music-Metrics"
 CHANGELOG = [
     ("1.0", "2026-10-31", "바흐·베토벤 악보 14지표, 연주 6지표, 뉴욕 필 레퍼토리 4지표.", "Bach and Beethoven: 14 score metrics, 6 performance metrics, 4 NY Phil repertoire metrics."),
@@ -109,8 +109,10 @@ CHANGELOG = [
      "More terms explained: root, inversion, diminished seventh, cadence (authentic, half, plagal, deceptive), local key, enharmonic, chromatic and diatonic, dynamics, note value, quarter note, coda and basso continuo, and standard deviation, coefficient of variation, rank and Pearson correlation, percentile and logarithm, on the pages that use them. The term notes that metric and composer pages had now also appear on the topic pages (Harmony, Map, Romantic, Sonatas, Reading, Carnegie Hall and others); Roman-numeral chord names (tonic, subdominant, dominant), the three inversions, median and quartiles are also explained on the topic pages that use them; a term the page already explains in its own words is mostly not explained again (the home page carries no term notes, and the method page has them at the end). In the conductor table of the coda-tempo page the style column now uses the same names as the other tables (HIP-influenced, HIP), the PAC definition spells out the abbreviation and, as the annotation standard does, requires both bass and top voice to end on the tonic; and the chromatic-ratio definition now says such notes are usually marked with an accidental (within a bar an earlier accidental may stay in force without being written again). The Korean pages' table headers left in English were translated. No value in any chart or table changed."),
     ("1.25", "2026-12-26", "「누가 어떤 작곡가를 골랐나」 면을 신설했다. 작곡가의 순위를 매긴 목록 아홉 개를 만든 방식(작곡가들의 투표, 한두 사람의 판단, 참고 자료로 한 계산, 공연 기록에서 센 수)와 함께 나란히 놓고, 하나의 순위로 합치지 않는다. 어느 목록에서든 10위 안에 든 작곡가가 목록마다 몇 위인지를 한 그림과 표에 두고, 같은 종류의 목록끼리 상위 열 명이 얼마나 겹치고 순서가 얼마나 뒤집히는지를 센다. 청취자의 작품 투표(영국 Classic FM, KBS 클래식 FM)는 1위 곡의 작곡가와 순위표에 가장 많이 오른 작곡가를 짝지어 보인다. 청취자와 관객에게 작곡가를 직접 물은 조사 넷(다섯 칸)은 아홉 목록과 따로 한 표에 두었다. 남이 만든 목록은 30위까지만 옮겼다.",
      "New page: Who picked which composers. Nine lists that rank composers are set side by side with how each was made (a vote among composers, the judgment of one or two people, a computation from reference works, a count from performance records) and are not blended into one ranking. A chart and a table show where every composer in the first ten of any list stands in each list, and lists of one kind are compared by how far their first ten names overlap and how often the order is reversed. Listeners' votes for works (Classic FM in Britain, KBS Classic FM in Korea) are shown as the composer of the top piece next to the composer with most entries. Five columns from four surveys that asked listeners and concert-goers to name composers are set in a table of their own, apart from the nine lists. Other people's lists are copied to place 30 at most."),
-    ("1.25.1", BUILD_DATE, "「누가 어떤 작곡가를 골랐나」 면 2절의 그림과 표에 「줄 순서」 고르기를 넣었다. 목록 하나를 고르면 작곡가 25명의 줄이 그 목록의 순위 순으로 다시 놓이고, 그림에서는 그 목록의 표시만 진하게 보인다. 처음 순서는 전과 같이 가나다순이다. 수치는 바뀌지 않았다.",
+    ("1.25.1", "2026-12-26", "「누가 어떤 작곡가를 골랐나」 면 2절의 그림과 표에 「줄 순서」 고르기를 넣었다. 목록 하나를 고르면 작곡가 25명의 줄이 그 목록의 순위 순으로 다시 놓이고, 그림에서는 그 목록의 표시만 진하게 보인다. 처음 순서는 전과 같이 가나다순이다. 수치는 바뀌지 않았다.",
      "Section 2 of 'Who picked which composers' gains a 'Row order' menu for the chart and the table. Picking a list puts the 25 composers' rows in the order of that list, and the chart draws only that list's marks at full strength. The starting order is alphabetical, as before. No figure has changed."),
+    ("1.25.2", BUILD_DATE, "「누가 어떤 작곡가를 골랐나」 면 2절의 「줄 순서」를 손봤다. 목록을 골랐을 때 표 머리의 다른 묶음 이름에 배경색이 들던 것을 바로잡았다. 순위를 적지 못한 작곡가를 알리는 문장은 그 목록의 칸에 실제로 적힌 말(「없음」 또는 「10위 밖」)만 든다. 스크립트가 꺼진 화면에서는 고르기 상자와 그 안내 문장이 보이지 않는다. 수치와 줄 순서는 바뀌지 않았다.",
+     "Section 2 of 'Who picked which composers': fixes to the 'Row order' menu. Picking a list no longer tints the name of another group in the table head. The sentence about composers without a place now names only the wording that list's column has ('absent' or 'not in the 10'). Without scripts the menu and the sentence about it are not shown. No figure and no row order has changed."),
 ]
 
 # categorical palette (validated reference palette, slots 1-3), light/dark
