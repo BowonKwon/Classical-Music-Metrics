@@ -2,7 +2,7 @@
  "profile": "data-package",
  "name": "classical-music-metrics",
  "title": "Classical Music Metrics — derived data",
- "version": "1.25",
+ "version": "1.25.1",
  "created": "2026-12-26",
  "homepage": "https://bowonkwon.github.io/Classical-Music-Metrics/",
  "contributors": [

@@ -74,7 +74,14 @@ RCSS = """
 .figscroll{overflow-x:auto}.figscroll svg{min-width:820px}
 .mk{display:inline-block;vertical-align:-2px;margin-right:.3rem}
 .lg{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.88rem;color:var(--fg2);margin:.5rem 0}
-"""
+.rksort{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;font-size:.9rem;color:var(--fg2);margin:.7rem 0 .15rem}
+.rksort label{font-weight:600;color:var(--fg)}
+.rksort select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem;max-width:100%}
+.rknote{margin:.1rem 0 .5rem;font-size:.86rem;color:var(--fg2)}
+#rk-fig g.rw{transition:transform .3s}#rk-fig g.m{transition:opacity .2s}
+@media(prefers-reduced-motion:reduce){#rk-fig g.rw,#rk-fig g.m{transition:none}}
+""" + "".join('#rk-tab table[data-s="%s"] tr>:nth-child(%d){background:var(--bg2)}#rk-tab table[data-s="%s"] thead tr:last-child>:nth-child(%d){box-shadow:inset 0 -2px 0 var(--accent2)}' % (i, j + 2, i, j + 2)
+              for j, i in enumerate(IDS)) + "\n"
 
 
 def esc(s) -> str:
@@ -174,13 +181,13 @@ def legend(k: bool) -> str:
 def svg_dots(F: pd.DataFrame, order, names: dict, k: bool) -> str:
     """Rows: featured composers (alphabetical). x: the place in each list, 1 to 50, and one more column for places below 50.
     A composer who is not in a list has no mark for it."""
-    left, px, rh, top = 132, 14.0, 40, 70
+    left, px, rh, top = 132, 14.0, ROW_H, 70
     xb = left + 49 * px + 44                      # the 'below 50' column
     H = top + rh * len(order) + 34
     xr = lambda r: left + (r - 1) * px  # noqa: E731
     o = [f'<svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc("작곡가별 목록 순위" if k else "Places of each composer in each list")}">']
     o.append(f'<text x="{left - 8}" y="18" {TTL}>{esc("작곡가마다, 아홉 목록에서의 자리" if k else "Each composer’s place in the nine lists")}</text>')
-    o.append(f'<text x="{left - 8}" y="38" font-size="11.5">{esc("가로: 그 목록에서의 순위(왼쪽이 1위) · 세로: 작곡가(가나다순) · 표시 하나: 목록 하나" if k else "Across: place in the list (first place at left) · Down: composer (alphabetical) · One mark: one list")}</text>')
+    o.append(f'<text x="{left - 8}" y="38" font-size="11.5">{esc("가로: 그 목록에서의 순위(왼쪽이 1위) · 세로: 작곡가 · 표시 하나: 목록 하나" if k else "Across: place in the list (first place at left) · Down: composer · One mark: one list")}</text>')
     for t in (1, 5, 10, 20, 30, 40, 50):
         o.append(f'<line class="grid" x1="{xr(t):.1f}" y1="{top - 6}" x2="{xr(t):.1f}" y2="{H - 30}"/>')
         for yy in (top - 10, H - 14):
@@ -190,10 +197,11 @@ def svg_dots(F: pd.DataFrame, order, names: dict, k: bool) -> str:
     o.append(f'<line class="ax" x1="{xb - 30:.1f}" y1="{top - 6}" x2="{xb - 30:.1f}" y2="{H - 30}" stroke-dasharray="3 3"/>')
     o.append(f'<text x="{xr(25):.1f}" y="{H - 1}" text-anchor="middle" font-size="11.5">{esc("목록 안에서의 순위" if k else "Place in the list")}</text>')
     G = {c: g for c, g in F.groupby("composer")}
+    for n in range(0, len(order), 2):             # stripes stay where they are; the rows move over them
+        o.append(f'<rect x="0" y="{top + rh * n:.1f}" width="{W}" height="{rh}" fill="var(--bg2)" opacity=".55"/>')
+    y = top + rh / 2
     for n, c in enumerate(order):
-        y = top + rh * n + rh / 2
-        if n % 2 == 0:
-            o.append(f'<rect x="0" y="{y - rh / 2:.1f}" width="{W}" height="{rh}" fill="var(--bg2)" opacity=".55"/>')
+        o.append(f'<g class="rw" data-n="{n}" style="transform:translateY({rh * n}px)">')
         o.append(f'<text x="{left - 14}" y="{y + 4:.1f}" text-anchor="end" font-size="12.5" style="fill:var(--fg)">{esc(names[c])}</text>')
         pts = {}
         for _, r in G[c].iterrows():
@@ -207,9 +215,74 @@ def svg_dots(F: pd.DataFrame, order, names: dict, k: bool) -> str:
             for j, (i, rk) in enumerate(sorted(ms, key=lambda m: IDS.index(m[0]))):
                 dx = (j - (len(ms) - 1) / 2) * 6.5
                 tip = f"{names[c]} · {SHORT[i][0 if k else 1]} · {'%g' % rk}{'위' if k else ''}" if k else f"{names[c]} · {SHORT[i][1]} · place {'%g' % rk}"
-                o.append(mark(i, x + dx, y + lane, tip))
+                o.append(f'<g class="m" data-l="{i}">{mark(i, x + dx, y + lane, tip)}</g>')
+        o.append("</g>")
     o.append("</svg>")
-    return "<figure><div class='figscroll'>" + "".join(o) + "</div></figure>"
+    return "<figure id='rk-fig'><div class='figscroll'>" + "".join(o) + "</div></figure>"
+
+
+ROW_H = 40   # height of one row of the chart; the script that reorders the rows uses the same number
+
+
+def sort_orders(F: pd.DataFrame, order) -> tuple:
+    """Row order for each list: by place in that list. Equal places, and composers for whom the page has no place
+    in the list, keep the alphabetical order; the latter go to the bottom. Returns ({list: [row numbers]}, {list: rows without a place})."""
+    G = {c: g.set_index("list_id") for c, g in F.groupby("composer")}
+    out, none = {"": list(range(len(order)))}, {}
+    for i in IDS:
+        def key(t):
+            n, c = t
+            r = G[c].loc[i]
+            return (0, float(r["rank"]), n) if r["status"] == "ranked" else (1, 0.0, n)
+        out[i] = [n for n, _ in sorted(enumerate(order), key=key)]
+        none[i] = sum(1 for c in order if G[c].loc[i]["status"] != "ranked")
+    return out, none
+
+
+def sort_notes(none: dict, k: bool) -> dict:
+    L = 0 if k else 1
+    out = {"": "지금 줄 순서: 가나다순." if k else "Rows are now in alphabetical order."}
+    for i in IDS:
+        n = none[i]
+        if k:
+            t = f"지금 줄 순서: 「{SHORT[i][L]}」에서의 순위(1위가 맨 위). 순위가 같으면 가나다순이다."
+            if n:
+                t += f" 이 면이 이 목록에서 순위를 적지 못한 {n}명(표의 「없음」이나 「10위 밖」)은 맨 아래에 가나다순으로 두었다."
+            t += " 그림에서는 이 목록의 표시만 진하게 보인다."
+        else:
+            t = f"Rows are now in the order of “{SHORT[i][L]}” (first place at the top). Equal places stay in alphabetical order."
+            if n:
+                t += (f" The {n} composers for whom this page has no place in that list (“absent” or “not in the 10” in the table) are at the bottom, in alphabetical order." if n > 1 else
+                      " The one composer for whom this page has no place in that list (“absent” or “not in the 10” in the table) is at the bottom.")
+            t += " In the chart only this list’s marks are drawn at full strength."
+        out[i] = t
+    return out
+
+
+def sort_control(notes: dict, k: bool, n: int) -> str:
+    """The menu that picks the row order. Hidden until the script is running, so that a page without scripts shows no dead control."""
+    L = 0 if k else 1
+    groups = [("comp", ("C1", "C2")), ("editor", ("E1", "E2", "E3")), ("stat", ("R1",)), ("perf", ("P1", "P2", "P3"))]
+    opts = f"<option value=''>{'가나다순' if k else 'Alphabetical'}</option>" + "".join(
+        f"<optgroup label='{esc(KNAME[g][L])}'>" + "".join(f"<option value='{i}'>{esc(SHORT[i][L])}</option>" for i in ids) + "</optgroup>" for g, ids in groups)
+    return (f"<div class='rksort' hidden><label for='rksel{n}'>{'줄 순서' if k else 'Row order'}</label><select id='rksel{n}' class='rksel'>{opts}</select>"
+            f"<span>{'목록 하나를 고르면 그 목록의 순위 순으로 줄을 다시 놓는다.' if k else 'Pick a list to put the rows in the order of that list.'}</span></div>"
+            f"<p class='rknote' aria-live='polite'>{esc(notes[''])}</p>")
+
+
+SORT_JS = """(function(){var e=document.getElementById('rk-sort-data');if(!e)return;var D=JSON.parse(e.textContent),
+svg=document.querySelector('#rk-fig svg'),tab=document.querySelector('#rk-tab table');if(!svg||!tab)return;var tb=tab.tBodies[0],rows={},trs={},
+sels=document.querySelectorAll('select.rksel');
+svg.querySelectorAll('g.rw').forEach(function(g){rows[g.getAttribute('data-n')]=g});
+Array.prototype.forEach.call(tb.rows,function(r){trs[r.getAttribute('data-n')]=r});
+function ap(k){var o=D.order[k]||D.order[''];
+o.forEach(function(n,p){rows[n].style.transform='translateY('+(p*D.rh)+'px)';tb.appendChild(trs[n])});
+svg.querySelectorAll('g.m').forEach(function(m){m.style.opacity=(!k||m.getAttribute('data-l')===k)?'':'.26'});
+if(k)tab.setAttribute('data-s',k);else tab.removeAttribute('data-s');
+document.querySelectorAll('.rknote').forEach(function(x){x.textContent=D.note[k]});
+sels.forEach(function(s){s.value=k})}
+sels.forEach(function(s){s.addEventListener('change',function(){ap(s.value)})});
+document.querySelectorAll('.rksort').forEach(function(x){x.hidden=false})})();"""
 
 
 def cell(r, k: bool) -> str:
@@ -228,8 +301,8 @@ def big_table(F: pd.DataFrame, order, names: dict, S: dict, k: bool) -> str:
         f"<th class='num'>{esc(SHORT[i][L])}<br><small style='font-weight:400;color:var(--fg3)'>{('%s위까지' % S['list_len'][i]) if k else ('to place %s' % S['list_len'][i])}</small></th>"
         if KIND[i] != "perf" else f"<th class='num'>{esc(SHORT[i][L])}<br><small style='font-weight:400;color:var(--fg3)'>{esc(PLEN[i][L] % format(S['list_len'][i], ','))}</small></th>" for i in IDS)
     G = {c: g.set_index("list_id") for c, g in F.groupby("composer")}
-    body = "".join("<tr><th>" + esc(names[c]) + "</th>" + "".join(f"<td class='num'>{cell(G[c].loc[i], k)}</td>" for i in IDS) + "</tr>" for c in order)
-    return f"<div class='wrap rk'><table><thead><tr>{h1}</tr><tr>{h2}</tr></thead><tbody>{body}</tbody></table></div>"
+    body = "".join(f"<tr data-n='{n}'><th>" + esc(names[c]) + "</th>" + "".join(f"<td class='num'>{cell(G[c].loc[i], k)}</td>" for i in IDS) + "</tr>" for n, c in enumerate(order))
+    return f"<div class='wrap rk' id='rk-tab'><table><thead><tr>{h1}</tr><tr>{h2}</tr></thead><tbody>{body}</tbody></table></div>"
 
 
 def render(lang: str, name) -> str:
@@ -301,6 +374,9 @@ def render(lang: str, name) -> str:
     b.append(f"<h2 id='rk-side'>{'2. 나란히 놓으면' if k else '2. Side by side'}</h2>")
     b.append("<p>" + (f"아홉 목록 가운데 어느 하나에서라도 10위 안에 든 작곡가는 {len(featured)}명이다. 이 {len(featured)}명이 목록마다 몇 위인지를 한 줄에 놓았다." if k else
                       f"{len(featured)} composers are in the first ten of at least one of the nine lists. Each row shows where one of them stands in every list.") + "</p>")
+    orders, none = sort_orders(F, featured)
+    notes = sort_notes(none, k)
+    b.append(sort_control(notes, k, 1))
     b.append(legend(k))
     b.append(svg_dots(F, featured, snames, k))
     if k:
@@ -309,15 +385,18 @@ def render(lang: str, name) -> str:
                  f"쇼팽은 카네기홀에서 {rk(CHO, 'P2')}위이고 뉴욕 필에서는 {rk(CHO, 'P1')}위다. 카네기홀 기록에는 독주회가 들어 있고 뉴욕 필은 관현악단이다. "
                  f"리게티는 작곡가 설문에서 6위이고 뉴욕 필 연주 횟수로는 {rk(LIG, 'P1')}위다.</p>")
         b.append(f"<p><b>읽는 법.</b> 가로는 그 목록 안에서의 순위이고 왼쪽 끝이 1위다. 표시 하나가 목록 하나이며, 색은 목록의 종류를 나타낸다. 동그라미는 사람이 고른 목록이고 네모는 수를 세거나 계산한 목록이며, 속을 채웠는지와 점선인지는 그림 위 범례대로다. 예를 들어 헨델 줄에서 붉은 빈 동그라미 둘은 {rk(HAN, 'E1')}위와 {rk(HAN, 'E2')}위에 있고(한두 사람이 매긴 목록 셋 가운데 둘이고, 토마시니의 열 명에는 헨델이 없어 표시가 없다), 초록 네모 하나는 「50위 밖」 칸에 있다(국내 네 악단 {rk(HAN, 'P3')}위). 51위부터는 몇 위든 모두 오른쪽 끝 칸에 모아 그렸다. 같은 자리에 표시가 겹치면 좌우로 조금 벌려 그렸으므로 정확한 순위는 아래 표에서 본다.</p>")
-        b.append("<p><b>조심할 것.</b> 줄의 순서는 가나다순이고 어떤 합계의 순서도 아니다. 목록에 이름이 없는 경우에는 표시를 그리지 않았다. 그래서 표시가 적은 줄은 「낮다」가 아니라 「그 목록에 없다」일 수 있다. 무엇이 없는지는 아래 표에 적었다.</p>")
+        b.append("<p><b>조심할 것.</b> 줄의 순서는 처음에는 가나다순이다. 그림 위의 「줄 순서」에서 목록 하나를 고르면 그 목록의 순위 순으로 바뀌는데, 어느 경우에도 여러 목록을 합친 순서는 아니다. 목록에 이름이 없는 경우에는 표시를 그리지 않았다. 그래서 표시가 적은 줄은 「낮다」가 아니라 「그 목록에 없다」일 수 있다. 무엇이 없는지는 아래 표에 적었다.</p>")
     else:
         b.append(f"<p><b>What shows.</b> A row with its marks gathered at the left is a composer near the top of every list that has a mark there ({nl(every)} are in the first ten of all nine). A row with marks spread wide is a composer whose place changes a great deal from list to list. "
                  f"Bach is first to third in the composers’ poll and in the lists ranked by one or two people, but in the performance records he is {ro(BACH, 'P1')} at the New York Philharmonic, {ro(BACH, 'P2')} at Carnegie Hall and {ro(BACH, 'P3')} at the four Korean orchestras. "
                  f"Chopin is {ro(CHO, 'P2')} at Carnegie Hall and {ro(CHO, 'P1')} at the New York Philharmonic: the hall’s records include recitals, and the Philharmonic is an orchestra. "
                  f"Ligeti is sixth in the composers’ poll and {ro(LIG, 'P1')} by New York Philharmonic performances.</p>")
         b.append(f"<p><b>How to read it.</b> Across is the place within a list, with first place at the left. One mark is one list; the color is the kind of list. A circle is a list chosen by people and a square is a count or a computation; whether a mark is filled or dotted follows the legend above the chart. In Handel’s row, for example, two open red circles stand at {rk(HAN, 'E1')} and {rk(HAN, 'E2')} (two of the three lists ranked by one or two people; Tommasini’s ten do not include Handel, so there is no third mark) and one green square is in the “beyond 50” column (place {rk(HAN, 'P3')} at the four Korean orchestras). Every place from 51 on, whatever it is, is drawn in that last column. Marks that fall on the same spot are drawn slightly apart, so the exact places are in the table below.</p>")
-        b.append("<p><b>Watch for.</b> Rows are in alphabetical order, not in the order of any total. Where a composer is not in a list, no mark is drawn. A row with few marks may therefore mean “not in that list” and not “low.” The table below says which.</p>")
+        b.append("<p><b>Watch for.</b> Rows start in alphabetical order. Picking a list under “Row order” above the chart puts them in the order of that one list; in neither case is the order a total across lists. Where a composer is not in a list, no mark is drawn. A row with few marks may therefore mean “not in that list” and not “low.” The table below says which.</p>")
+    b.append(sort_control(notes, k, 2))
     b.append(big_table(F, featured, names, S, k))
+    b.append("<script type='application/json' id='rk-sort-data'>" + json.dumps({"order": orders, "note": notes, "rh": ROW_H}, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+    b.append(f"<script>{SORT_JS}</script>")
     b.append("<p class='src'>" + ("「없음」은 그 목록의 끝(머리글에 적은 길이)까지 이름이 없다는 뜻이다. 「10위 밖」은 누리집에 공개된 10위 안에 없다는 뜻이고, 인쇄본의 11~50위에 있는지는 확인하지 못했다. 소수점이 붙은 순위는 카네기홀과 국내 네 악단에서 값이 같은 작곡가가 둘 이상일 때 그 자리들의 평균을 준 것이다. 뉴욕 필 순위는 값이 같으면 모두 그 가운데 가장 앞 자리로 적는다(연주 횟수가 같은 두 사람이 함께 94위인 식이다)." if k else
                                   "“Absent” means the name is not in the list down to its last place (the length under each heading). “Not in the 10” means the name is not among the ten places published on the website; whether it is among places 11 to 50 in print could not be checked. A place with a decimal is a tie at Carnegie Hall or the four Korean orchestras, given the mean of the tied places. At the New York Philharmonic tied composers all get the first of the tied places (two composers with the same count are both 94th).") + "</p>")
 
